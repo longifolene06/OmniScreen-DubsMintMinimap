@@ -1,6 +1,40 @@
 /* OmniScreen - Dubs Mint Minimap Panel Stylesheet */
 /* Uses OmniScreen 34 standard semantic CSS tokens with complete standalone fallbacks */
 
+/* Zero-specificity standalone light fallback when opened outside OmniScreen shell with ?theme=<light> */
+html:where([data-color-scheme="light"]) {
+  --bg-primary: #f5efe6;
+  --bg-header: #ebe2d4;
+  --bg-secondary: #f2eadf;
+  --bg-card: #fbf7f0;
+  --bg-canvas: #e8dfd0;
+  --bg-log: #efe6d8;
+  --bg-tertiary: #e5dac9;
+  --border-subtle: #c5b49b;
+  --border-strong: #9e8868;
+  --border-divider: rgba(158, 136, 104, 0.45);
+  --text-normal: #2c241b;
+  --text-header: #1c150e;
+  --text-muted: #5d5041;
+  --brand: #8c6239;
+  --brand-hover: #754f2b;
+  --brand-text: #ffffff;
+  --green: #1f7a44;
+  --yellow: #9a6c10;
+  --red: #bc2f3d;
+  --btn-bg: #dfd2be;
+  --btn-bg-hover: #d1bfa4;
+  --btn-border: #b39f82;
+  --btn-border-hover: #8c6239;
+  --btn-text: #2c241b;
+  --btn-text-hover: #1a120b;
+  --btn-primary-bg: #8c6239;
+  --btn-primary-bg-hover: #754f2b;
+  --btn-primary-border: #6b4826;
+  --btn-primary-text: #fff9f0;
+  --btn-primary-text-hover: #ffffff;
+}
+
 *,
 *::before,
 *::after {

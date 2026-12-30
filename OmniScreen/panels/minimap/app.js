@@ -1126,6 +1126,17 @@
     }
 
     ctx.restore();
+
+    // Subtle crisp map boundary so dark ground/fog edges stay clearly delineated
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(
+      Math.round(mapDrawRect.x) + 0.5,
+      Math.round(mapDrawRect.y) + 0.5,
+      Math.max(1, Math.round(mapDrawRect.w) - 1),
+      Math.max(1, Math.round(mapDrawRect.h) - 1)
+    );
+
     rafId = window.requestAnimationFrame(renderFrame);
   }
 
