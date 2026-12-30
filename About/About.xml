@@ -7,11 +7,11 @@
   <supportedVersions>
     <li>1.7</li>
   </supportedVersions>
-  <description>将 Dubs Mint Minimap 实时战术小地图适配接入 OmniScreen 多窗口副屏工作台，完整支持地形、迷雾、生物剪影、火焰/弹道、同物定位、视角锚点与点击跳转主相机。网页端内置完全独立的设置面板，底图配色、图层显隐、标记样式与信号模式均可自由调节，丝毫不干扰游戏内原小地图设置。内置独立脏块追踪与副屏保活机制，关闭游戏内小地图窗口后副屏依然实时更新，且零硬依赖 OmniScreen、可随时安全中途增删。
+  <description>将 Dubs Mint Minimap 小地图适配接入 OmniScreen 副屏，完整支持地形、迷雾、生物剪影、火焰/弹道、同物定位、视角锚点与点击跳转主相机。网页端内置完全独立的设置面板，底图配色、图层显隐、标记样式与信号模式均可自由调节，不干扰游戏内原小地图设置。关闭游戏内小地图窗口时，副屏依然实时更新。可随时安全中途增删。
 
 注：本 Mod 部分内容由 AI 辅助生成。
 ---
-Adapts Dubs Mint Minimap into a live tactical panel for the OmniScreen multi-window workspace, complete with terrain, fog, pawn silhouettes, fires/projectiles, thing locator, camera anchor, and click-to-jump. Includes independent WebUI settings for terrain colors, tactical layers, marker styles, and signal modes stored locally in your browser without touching in-game settings. Runs its own dirty-cell tracker and activity lease so the second-screen minimap keeps updating even when the in-game minimap is hidden, with zero hard dependency on OmniScreen and full mid-save safety.
+Adapts Dubs Mint Minimap as a second-screen panel for OmniScreen, with full support for terrain, fog, pawn silhouettes, fires/projectiles, thing locator, camera anchor, and click-to-jump. Includes an independent WebUI settings panel for terrain colors, layers, marker styles, and signal modes without affecting in-game minimap settings. Keeps updating in real time even when the in-game minimap is closed. Safe to add or remove mid-save.
 
 Note: Partially created with AI assistance.</description>
   <modDependencies>
