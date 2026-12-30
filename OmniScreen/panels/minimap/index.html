@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="rimworld" data-color-scheme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mint Minimap</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="/api/v1/omniscreen/sdk/bridge.js"></script>
+</head>
+<body>
+  <div class="minimap-shell" id="minimap-shell">
+    <!-- Compact Toolbar -->
+    <header class="minimap-toolbar" id="minimap-toolbar">
+      <div class="toolbar-group toolbar-left">
+        <button type="button" class="tool-btn icon-btn" id="btn-anchor" aria-pressed="false" data-i18n-title="anchorTip" title="锁定/锚定当前游戏相机视角">
+          <img class="tool-icon" src="/api/v1/dubs-minimap/texture?name=MapAnchor" alt="" width="16" height="16" />
+          <span class="tool-label" data-i18n="anchor">锚点</span>
+        </button>
+        <button type="button" class="tool-btn icon-btn" id="btn-locator" aria-pressed="false" data-i18n-title="locatorTip" title="高亮地图上所有与当前选中物体同类型的物体">
+          <img class="tool-icon" src="/api/v1/dubs-minimap/texture?name=SneakyFinder" alt="" width="16" height="16" />
+          <span class="tool-label" data-i18n="locator">同物定位</span>
+        </button>
+        <div class="zoom-controls" role="group" aria-label="Zoom">
+          <button type="button" class="tool-btn zoom-btn" id="btn-zoom-out" data-i18n-title="zoomOut" title="缩小">−</button>
+          <button type="button" class="tool-btn zoom-readout" id="btn-zoom-reset" data-i18n-title="zoomReset" title="重置缩放">1.0x</button>
+          <button type="button" class="tool-btn zoom-btn" id="btn-zoom-in" data-i18n-title="zoomIn" title="放大">+</button>
+        </div>
+      </div>
+
+      <div class="toolbar-group toolbar-right">
+        <span class="status-badge" id="status-badge">Mint Minimap</span>
+        <button type="button" class="tool-btn icon-btn" id="btn-settings" aria-expanded="false" data-i18n-title="settingsTip" title="网页端独立设置（不影响游戏内设置）">
+          <img class="tool-icon" src="/api/v1/dubs-minimap/texture?name=MenuSett" alt="" width="16" height="16" />
+          <span class="tool-label" data-i18n="settings">设置</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Tactical Stage -->
+    <main class="minimap-stage" id="minimap-stage">
+      <canvas id="minimap-canvas" class="minimap-canvas"></canvas>
+
+      <!-- Top-left HUD Pills (Anchor / Locator) -->
+      <div class="hud-pills" id="hud-pills">
+        <span class="hud-pill is-hidden" id="pill-anchor"></span>
+        <span class="hud-pill is-hidden" id="pill-locator"></span>
+      </div>
+
+      <!-- Top-right Camera Coordinates (when enabled in independent settings) -->
+      <div class="hud-coords is-hidden" id="hud-coords">0 × 0</div>
+
+      <!-- Bottom-right Zoom Indicator (when zoomed > 1.0x) -->
+      <div class="hud-zoom is-hidden" id="hud-zoom">1.0x</div>
+
+      <!-- Fail-Loud Diagnostic Error Banner -->
+      <div class="error-banner is-hidden" id="error-banner" role="alert">
+        <span class="error-text" id="error-text"></span>
+        <button type="button" class="tool-btn error-retry" id="btn-retry" data-i18n="retry">重试</button>
+      </div>
+
+      <!-- Main Menu / World Map Overlay -->
+      <div class="stage-overlay is-hidden" id="empty-overlay">
+        <div class="overlay-card">
+          <div class="overlay-title" id="empty-title" data-i18n="waitingMap">等待进入殖民地地图</div>
+          <div class="overlay-desc" id="empty-desc" data-i18n="waitingMapDesc">载入存档并进入地图画面后，小地图将自动同步显示。</div>
+        </div>
+      </div>
+
+      <!-- No Signal Overlay (Comms Console / Rimatomics TACS gate) -->
+      <div class="nosignal-overlay is-hidden" id="nosignal-overlay">
+        <div class="nosignal-box">
+          <div class="nosignal-title" data-i18n="noSignal">无信号</div>
+          <div class="nosignal-reason" id="nosignal-reason"></div>
+          <button type="button" class="tool-btn btn-primary" id="btn-nosignal-settings" data-i18n="openWebSettings">打开网页独立设置</button>
+        </div>
+      </div>
+
+      <!-- Independent WebUI Settings Drawer -->
+      <aside class="settings-drawer is-hidden" id="settings-drawer" aria-label="WebUI Minimap Settings">
+        <div class="drawer-header">
+          <div class="drawer-title-wrap">
+            <h2 class="drawer-title" data-i18n="drawerTitle">网页端独立设置</h2>
+            <p class="drawer-subtitle" data-i18n="drawerSubtitle">仅作用于本网页小地图，不影响游戏内原设置</p>
+          </div>
+          <div class="drawer-actions">
+            <button type="button" class="tool-btn" id="btn-reset-settings" data-i18n="reset">重置</button>
+            <button type="button" class="tool-btn" id="btn-close-settings" aria-label="Close">✕</button>
+          </div>
+        </div>
+
+        <div class="drawer-body" id="drawer-body">
+          <!-- Section 1: Mode & General -->
+          <section class="settings-section">
+            <h3 class="section-title" data-i18n="secGeneral">模式与常规</h3>
+            <label class="field-row">
+              <span data-i18n="signalMode">信号模式</span>
+              <select id="set-signal-mode" class="omni-select">
+                <option value="follow" data-i18n="sigFollow">跟随游戏模式</option>
+                <option value="free" data-i18n="sigFree">无条件（自由）</option>
+                <option value="comms" data-i18n="sigComms">需供电通讯台</option>
+                <option value="rimatomics" data-i18n="sigRimatomics">需边缘核能警戒雷达</option>
+              </select>
+            </label>
+            <label class="field-row">
+              <span data-i18n="refreshRate">刷新频率</span>
+              <select id="set-poll-ms" class="omni-select">
+                <option value="150" data-i18n="rateFast">流畅 (150ms)</option>
+                <option value="300" data-i18n="rateNormal">标准 (300ms)</option>
+                <option value="600" data-i18n="rateEco">节能 (600ms)</option>
+              </select>
+            </label>
+            <label class="check-row"><input type="checkbox" data-setting="coords" /><span data-i18n="coords">显示相机坐标</span></label>
+            <label class="check-row"><input type="checkbox" data-setting="attackAlerts" /><span data-i18n="attackAlerts">袭击警报（网页独立）</span></label>
+          </section>
+
+          <!-- Section 2: Terrain Base Map -->
+          <section class="settings-section">
+            <h3 class="section-title" data-i18n="secTerrain">底图渲染</h3>
+            <label class="check-row"><input type="checkbox" data-setting="showFog" data-terrain="1" /><span data-i18n="showFog">未探索区域（战争迷雾）</span></label>
+            <label class="check-row"><input type="checkbox" data-setting="greenify" data-terrain="1" /><span data-i18n="greenify">描绘植物</span></label>
+            <label class="check-row"><input type="checkbox" data-setting="realBuildings" data-terrain="1" /><span data-i18n="realBuildings">实际建筑颜色</span></label>
+            <label class="check-row"><input type="checkbox" data-setting="naturalTerrain" data-terrain="1" /><span data-i18n="naturalTerrain">实际地面颜色</span></label>
+            <label class="check-row"><input type="checkbox" data-setting="naturalPlantCol" data-terrain="1" /><span data-i18n="naturalPlantCol">实际植物颜色</span></label>
+
+            <div class="color-grid">
+              <label class="color-chip">
+                <input type="color" data-setting="groundCol" data-terrain="1" />
+                <span data-i18n="colGround">地面</span>
+              </label>
+              <label class="color-chip">
+                <input type="color" data-setting="plantCol" data-terrain="1" />
+                <span data-i18n="colPlants">植物</span>
+              </label>
+              <label class="color-chip">
+                <input type="color" data-setting="edificeCol" data-terrain="1" />
+                <span data-i18n="colEdifice">建筑</span>
+              </label>
+              <label class="color-chip">
+                <input type="color" data-setting="waterCol" data-terrain="1" />
+                <span data-i18n="colWater">水体</span>
+              </label>
+              <label class="color-chip">
+                <input type="color" data-setting="fogCol" data-terrain="1" />
+                <span data-i18n="colFog">迷雾</span>
+              </label>
+            </div>
+          </section>
+
+          <!-- Section 3: Entity & Tactical Layers -->
+          <section class="settings-section">
+            <h3 class="section-title" data-i18n="secLayers">图层显隐</h3>
+            <div class="check-grid">
+              <label class="check-row"><input type="checkbox" data-setting="showColonists" /><span data-i18n="colonists">殖民者</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showHostiles" /><span data-i18n="hostiles">敌人</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showPrisoners" /><span data-i18n="prisoners">囚犯</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showFriendlies" /><span data-i18n="friendlies">盟友</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showColonyAnimals" /><span data-i18n="colonyAnimals">殖民地动物</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showPredators" /><span data-i18n="predators">捕食者</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showAnimals" /><span data-i18n="wildlife">野生动物</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showFires" /><span data-i18n="fires">火焰</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="smallArmsFire" /><span data-i18n="smallArms">发射物</span></label>
+              <label class="check-row"><input type="checkbox" data-setting="showProjectiles" /><span data-i18n="projectiles">投射物/空投</span></label>
+              <label class="check-row check-span"><input type="checkbox" data-setting="factionColours" /><span data-i18n="factionColours">区分派系颜色</span></label>
+            </div>
+          </section>
+
+          <!-- Section 4: Markers & Scale -->
+          <section class="settings-section">
+            <h3 class="section-title" data-i18n="secMarkers">标识样式与大小</h3>
+            <div class="marker-list" id="marker-list"></div>
+
+            <div class="slider-block">
+              <div class="slider-head">
+                <span data-i18n="icoScale">标识大小</span>
+                <span class="slider-val" id="val-ico-scale">1.00</span>
+              </div>
+              <input type="range" id="set-ico-scale" min="0.3" max="2.5" step="0.05" value="1" />
+            </div>
+            <div class="slider-block">
+              <div class="slider-head">
+                <span data-i18n="icoScaleColonist">殖民者标识大小</span>
+                <span class="slider-val" id="val-ico-scale-colonist">1.00</span>
+              </div>
+              <input type="range" id="set-ico-scale-colonist" min="0.3" max="2.5" step="0.05" value="1" />
+            </div>
+          </section>
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# .NET / MSBuild intermediates
+[Bb]in/
+[Oo]bj/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+*.DotSettings.user
+
+# IDE / Editor directories
+.vs/
+.vscode/
+.idea/
+
+# Debug symbols
+Assemblies/*.pdb
+Assemblies/*.mdb
+Assemblies/*.deps.json
+*/Assemblies/*.pdb
+*/Assemblies/*.mdb
+*/Assemblies/*.deps.json
+
+# OS / temporary / Syncthing files
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak
+*~
+.stfolder/
+.stversions/
+.syncthing.*.tmp
+~syncthing~*

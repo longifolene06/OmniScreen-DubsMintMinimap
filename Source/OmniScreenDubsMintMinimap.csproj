@@ -1,0 +1,49 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Library</OutputType>
+    <RootNamespace>OmniScreenDubsMintMinimap</RootNamespace>
+    <AssemblyName>OmniScreenDubsMintMinimap</AssemblyName>
+    <Version>1.0.0</Version>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <LangVersion>10.0</LangVersion>
+    <RimWorldDir Condition="'$(RimWorldDir)' == ''">D:\SteamLibrary\steamapps\common\RimWorld</RimWorldDir>
+    <WorkshopDir Condition="'$(WorkshopDir)' == ''">D:\SteamLibrary\steamapps\workshop\content\294100</WorkshopDir>
+    <OutputPath>$(RimWorldDir)\Mods\OmniScreen_DubsMintMinimap\Assemblies\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <RimApiDll Condition="'$(RimApiDll)' == '' And Exists('$(WorkshopDir)\3593423732\1.7\Assemblies\RIMAPI.dll')">$(WorkshopDir)\3593423732\1.7\Assemblies\RIMAPI.dll</RimApiDll>
+    <RimApiDll Condition="'$(RimApiDll)' == '' And Exists('$(RimWorldDir)\Mods\RIMAPI\1.7\Assemblies\RIMAPI.dll')">$(RimWorldDir)\Mods\RIMAPI\1.7\Assemblies\RIMAPI.dll</RimApiDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(WorkshopDir)\2009463077\1.7\Assemblies\0Harmony.dll')">$(WorkshopDir)\2009463077\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+    <HarmonyDll Condition="'$(HarmonyDll)' == '' And Exists('$(RimWorldDir)\Mods\Harmony\1.7\Assemblies\0Harmony.dll')">$(RimWorldDir)\Mods\Harmony\1.7\Assemblies\0Harmony.dll</HarmonyDll>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(RimWorldDir)\Assembly-CSharp.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RimWorld" Condition="Exists('$(RimWorldDir)\RimWorld.dll')">
+      <HintPath>$(RimWorldDir)\RimWorld.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="UnityStubs">
+      <HintPath>$(RimWorldDir)\UnityStubs.dll</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="0Harmony">
+      <HintPath>$(HarmonyDll)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <Reference Include="RIMAPI">
+      <HintPath>$(RimApiDll)</HintPath>
+      <Private>False</Private>
+    </Reference>
+  </ItemGroup>
+
+</Project>

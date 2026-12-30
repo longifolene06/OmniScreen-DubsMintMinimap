@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ModMetaData>
+  <name>OmniScreen - Dubs Mint Minimap</name>
+  <author>Longifolene</author>
+  <packageId>Longifolene.OmniScreenDubsMintMinimap</packageId>
+  <modVersion>1.0.0</modVersion>
+  <supportedVersions>
+    <li>1.7</li>
+  </supportedVersions>
+  <description>将 Dubs Mint Minimap 战术小地图适配接入 OmniScreen 多窗口工作台（亦支持浏览器独立访问）。
+
+功能特性：
+- 完整复刻 Dubs Mint Minimap 的实时地形底图、战争迷雾、单位标记（含 7 种样式与剪影 Silhouette）、火灾、弹丸/空投、同物定位、Ping 信标、相机视野框与点击跳转。
+- 网页端拥有完全独立的设置（底图渲染、图层显隐、标记样式与颜色、图标缩放、信号模式、遇袭警报等），不影响游戏内小地图设置。
+- 内置独立脏块追踪与副屏活跃租约，隐藏/关闭游戏内原小地图窗口后副屏依然实时更新。
+- 零硬依赖 OmniScreen（未安装 OmniScreen 时也可通过 /api/v1/dubs-minimap/asset/index.html 独立运行）。
+
+[AI 辅助生成]</description>
+  <modDependencies>
+    <li>
+      <packageId>brrainz.harmony</packageId>
+      <displayName>Harmony</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=2009463077</steamWorkshopUrl>
+      <downloadUrl>https://github.com/pardeike/HarmonyRimWorld/releases/latest</downloadUrl>
+    </li>
+    <li>
+      <packageId>RedEyeDev.RIMAPI</packageId>
+      <displayName>RIMAPI</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=3593423732</steamWorkshopUrl>
+    </li>
+    <li>
+      <packageId>dubwise.dubsmintminimap</packageId>
+      <displayName>Dubs Mint Minimap</displayName>
+      <steamWorkshopUrl>https://steamcommunity.com/sharedfiles/filedetails/?id=1662119905</steamWorkshopUrl>
+    </li>
+  </modDependencies>
+  <loadAfter>
+    <li>brrainz.harmony</li>
+    <li>Ludeon.RimWorld</li>
+    <li>RedEyeDev.RIMAPI</li>
+    <li>dubwise.dubsmintminimap</li>
+    <li>Longifolene.Omniscreen</li>
+  </loadAfter>
+</ModMetaData>
