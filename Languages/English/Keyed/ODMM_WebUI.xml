@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Toolbar & Zoom -->
+  <ODMMUI_anchor>Anchor</ODMMUI_anchor>
+  <ODMMUI_anchorTip>Save current camera position and zoom; click minimap while active to jump back</ODMMUI_anchorTip>
+  <ODMMUI_locator>Locator</ODMMUI_locator>
+  <ODMMUI_locatorTip>Highlight all things on map matching the currently selected thing</ODMMUI_locatorTip>
+  <ODMMUI_zoomGroupAria>Zoom</ODMMUI_zoomGroupAria>
+  <ODMMUI_zoomOut>Zoom Out</ODMMUI_zoomOut>
+  <ODMMUI_zoomReset>Reset Zoom (1.0x)</ODMMUI_zoomReset>
+  <ODMMUI_zoomIn>Zoom In</ODMMUI_zoomIn>
+  <ODMMUI_settings>Settings</ODMMUI_settings>
+  <ODMMUI_settingsTip>Independent WebUI settings (does not affect in-game settings)</ODMMUI_settingsTip>
+
+  <!-- Status, Overlays & Diagnostics -->
+  <ODMMUI_retry>Retry</ODMMUI_retry>
+  <ODMMUI_waitingMap>Waiting for Colony Map</ODMMUI_waitingMap>
+  <ODMMUI_waitingMapDesc>Load a save and enter a map view to display the live minimap.</ODMMUI_waitingMapDesc>
+  <ODMMUI_worldViewTitle>World Map Active</ODMMUI_worldViewTitle>
+  <ODMMUI_worldViewDesc>Return to a colony map to resume live tactical tracking.</ODMMUI_worldViewDesc>
+  <ODMMUI_noSignal>No Signal</ODMMUI_noSignal>
+  <ODMMUI_noSignalComms>Requires a powered comms console</ODMMUI_noSignalComms>
+  <ODMMUI_noSignalTacs>Requires an active Rimatomics TACS radar</ODMMUI_noSignalTacs>
+  <ODMMUI_openWebSettings>Open WebUI Settings</ODMMUI_openWebSettings>
+  <ODMMUI_pausedTag>Paused</ODMMUI_pausedTag>
+  <ODMMUI_mainMenuTag>Main Menu</ODMMUI_mainMenuTag>
+  <ODMMUI_worldTag>World</ODMMUI_worldTag>
+  <ODMMUI_errSchemaMismatch>API schema mismatch: missing "inGame" field</ODMMUI_errSchemaMismatch>
+  <ODMMUI_errApi>Mint Minimap API error: {0}</ODMMUI_errApi>
+  <ODMMUI_errCameraJump>Camera jump failed: {0}</ODMMUI_errCameraJump>
+
+  <!-- Independent WebUI Settings Drawer -->
+  <ODMMUI_drawerAria>WebUI Minimap Settings</ODMMUI_drawerAria>
+  <ODMMUI_drawerTitle>Independent WebUI Settings</ODMMUI_drawerTitle>
+  <ODMMUI_drawerSubtitle>Stored locally in browser; never alters in-game minimap settings</ODMMUI_drawerSubtitle>
+  <ODMMUI_reset>Reset</ODMMUI_reset>
+  <ODMMUI_closeAria>Close</ODMMUI_closeAria>
+  <ODMMUI_secGeneral>Mode &amp; General</ODMMUI_secGeneral>
+  <ODMMUI_signalMode>Signal Mode</ODMMUI_signalMode>
+  <ODMMUI_sigFollow>Follow In-Game Mode</ODMMUI_sigFollow>
+  <ODMMUI_sigFree>Free (Always On)</ODMMUI_sigFree>
+  <ODMMUI_sigComms>Comms Console</ODMMUI_sigComms>
+  <ODMMUI_sigRimatomics>Rimatomics TACS</ODMMUI_sigRimatomics>
+  <ODMMUI_refreshRate>Refresh Rate</ODMMUI_refreshRate>
+  <ODMMUI_rateFast>Fast (150ms)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>Normal (300ms)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>Eco (600ms)</ODMMUI_rateEco>
+  <ODMMUI_coords>Coordinates</ODMMUI_coords>
+  <ODMMUI_attackAlerts>Attack Alerts (WebUI)</ODMMUI_attackAlerts>
+  <ODMMUI_secTerrain>Terrain Rendering</ODMMUI_secTerrain>
+  <ODMMUI_showFog>Fogged Areas</ODMMUI_showFog>
+  <ODMMUI_greenify>Draw Plants</ODMMUI_greenify>
+  <ODMMUI_realBuildings>Real Building Colour</ODMMUI_realBuildings>
+  <ODMMUI_naturalTerrain>Real Terrain Colour</ODMMUI_naturalTerrain>
+  <ODMMUI_naturalPlantCol>Real Plant Colour</ODMMUI_naturalPlantCol>
+  <ODMMUI_colGround>Ground</ODMMUI_colGround>
+  <ODMMUI_colPlants>Plants</ODMMUI_colPlants>
+  <ODMMUI_colEdifice>Edifice</ODMMUI_colEdifice>
+  <ODMMUI_colWater>Water</ODMMUI_colWater>
+  <ODMMUI_colFog>Fog</ODMMUI_colFog>
+  <ODMMUI_secLayers>Tactical Layers</ODMMUI_secLayers>
+  <ODMMUI_colonists>Colonists</ODMMUI_colonists>
+  <ODMMUI_hostiles>Hostiles</ODMMUI_hostiles>
+  <ODMMUI_prisoners>Prisoners</ODMMUI_prisoners>
+  <ODMMUI_friendlies>Friendlies</ODMMUI_friendlies>
+  <ODMMUI_colonyAnimals>Colony Animals</ODMMUI_colonyAnimals>
+  <ODMMUI_predators>Predators</ODMMUI_predators>
+  <ODMMUI_wildlife>Wildlife</ODMMUI_wildlife>
+  <ODMMUI_fires>Fires</ODMMUI_fires>
+  <ODMMUI_smallArms>Small Arms</ODMMUI_smallArms>
+  <ODMMUI_projectiles>Mortars / Pods</ODMMUI_projectiles>
+  <ODMMUI_factionColours>Faction Colours</ODMMUI_factionColours>
+  <ODMMUI_secMarkers>Markers &amp; Scale</ODMMUI_secMarkers>
+  <ODMMUI_icoScale>Icon Scale</ODMMUI_icoScale>
+  <ODMMUI_icoScaleColonist>Colonist Scale</ODMMUI_icoScaleColonist>
+  <ODMMUI_style0>Dot + Centre</ODMMUI_style0>
+  <ODMMUI_style1>Dot</ODMMUI_style1>
+  <ODMMUI_style2>Diamond</ODMMUI_style2>
+  <ODMMUI_style3>Egg</ODMMUI_style3>
+  <ODMMUI_style4>Ring</ODMMUI_style4>
+  <ODMMUI_style5>Silhouette</ODMMUI_style5>
+  <ODMMUI_style6>Predator Icon</ODMMUI_style6>
+
+  <!-- Dynamic HUD Pills -->
+  <ODMMUI_anchorPill>Anchor: {0}, {1}</ODMMUI_anchorPill>
+  <ODMMUI_locatorPill>Finder: {0} ({1})</ODMMUI_locatorPill>
+  <ODMMUI_locatorEmpty>Finder: Select a thing in-game</ODMMUI_locatorEmpty>
+</LanguageData>

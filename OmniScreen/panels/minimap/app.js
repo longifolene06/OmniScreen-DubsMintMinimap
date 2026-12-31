@@ -8,180 +8,129 @@
   var URL_TEXTURE = '/api/v1/dubs-minimap/texture';
   var URL_SILHOUETTE = '/api/v1/dubs-minimap/silhouette/image';
   var URL_CAMERA_SET = '/api/v1/dubs-minimap/camera/set';
+  var URL_OMNI_I18N = '/api/v1/omniscreen/i18n';
+  var I18N_PREFIX = 'ODMMUI_';
   var SETTINGS_KEY = 'omniscreen.dubs_minimap.settings.v1';
   var MAX_TINT_CACHE = 256;
   var MIN_ZOOM = 1.0;
   var MAX_ZOOM = 8.0;
 
-  var I18N = {
-    zh: {
-      anchor: '锚点',
-      anchorTip: '锁定当前游戏相机位置与缩放；开启后点击小地图将一键跳回锚点',
-      locator: '同物定位',
-      locatorTip: '高亮地图上所有与游戏内当前选中物体同类型的物体',
-      zoomOut: '缩小',
-      zoomReset: '重置缩放 (1.0x)',
-      zoomIn: '放大',
-      settings: '设置',
-      settingsTip: '网页端独立设置（不影响游戏内 Dubs Mint Minimap 设置）',
-      retry: '重试',
-      waitingMap: '等待进入殖民地地图',
-      waitingMapDesc: '载入存档并切换到地图画面后，小地图将自动同步显示。',
-      worldViewTitle: '当前位于世界地图',
-      worldViewDesc: '切回殖民地地图后自动恢复实时战术视图。',
-      noSignal: '无信号',
-      noSignalComms: '当前信号模式需要已供电的通讯台',
-      noSignalTacs: '当前信号模式需要开启的「边缘核能」警戒雷达 (TACS)',
-      openWebSettings: '打开网页独立设置',
-      drawerTitle: '网页端独立设置',
-      drawerSubtitle: '仅作用于本网页小地图，不影响游戏内原设置',
-      reset: '重置',
-      secGeneral: '模式与常规',
-      signalMode: '信号模式',
-      sigFollow: '跟随游戏模式',
-      sigFree: '无条件（自由）',
-      sigComms: '需供电通讯台',
-      sigRimatomics: '需边缘核能警戒雷达',
-      refreshRate: '刷新频率',
-      rateFast: '流畅 (150ms)',
-      rateNormal: '标准 (300ms)',
-      rateEco: '节能 (600ms)',
-      coords: '显示相机坐标',
-      attackAlerts: '袭击警报（网页独立）',
-      secTerrain: '底图渲染',
-      showFog: '未探索区域（战争迷雾）',
-      greenify: '描绘植物',
-      realBuildings: '实际建筑颜色',
-      naturalTerrain: '实际地面颜色',
-      naturalPlantCol: '实际植物颜色',
-      colGround: '地面',
-      colPlants: '植物',
-      colEdifice: '建筑',
-      colWater: '水体',
-      colFog: '迷雾',
-      secLayers: '图层显隐',
-      colonists: '殖民者',
-      hostiles: '敌人',
-      prisoners: '囚犯',
-      friendlies: '盟友',
-      colonyAnimals: '殖民地动物',
-      predators: '捕食者',
-      wildlife: '野生动物',
-      fires: '火焰',
-      smallArms: '发射物',
-      projectiles: '投射物/空投',
-      factionColours: '区分派系颜色',
-      secMarkers: '标识样式与大小',
-      icoScale: '标识大小',
-      icoScaleColonist: '殖民者标识大小',
-      style0: '带心圆点',
-      style1: '圆点',
-      style2: '菱形',
-      style3: '蛋形',
-      style4: '圆环',
-      style5: '剪影',
-      style6: '捕食者图标',
-      pausedTag: '已暂停',
-      mainMenuTag: '主菜单',
-      worldTag: '世界地图',
-      anchorPill: '锚点: {0}, {1}',
-      locatorPill: '定位: {0} ({1})',
-      locatorEmpty: '定位: 请在游戏内选中物体'
-    },
-    en: {
-      anchor: 'Anchor',
-      anchorTip: 'Save current camera position and zoom; click minimap while active to jump back',
-      locator: 'Locator',
-      locatorTip: 'Highlight all things on map matching the currently selected thing',
-      zoomOut: 'Zoom Out',
-      zoomReset: 'Reset Zoom (1.0x)',
-      zoomIn: 'Zoom In',
-      settings: 'Settings',
-      settingsTip: 'Independent WebUI settings (does not affect in-game settings)',
-      retry: 'Retry',
-      waitingMap: 'Waiting for Colony Map',
-      waitingMapDesc: 'Load a save and enter a map view to display the live minimap.',
-      worldViewTitle: 'World Map Active',
-      worldViewDesc: 'Return to a colony map to resume live tactical tracking.',
-      noSignal: 'No Signal',
-      noSignalComms: 'Requires a powered comms console',
-      noSignalTacs: 'Requires an active Rimatomics TACS radar',
-      openWebSettings: 'Open WebUI Settings',
-      drawerTitle: 'Independent WebUI Settings',
-      drawerSubtitle: 'Stored locally in browser; never alters in-game minimap settings',
-      reset: 'Reset',
-      secGeneral: 'Mode & General',
-      signalMode: 'Signal Mode',
-      sigFollow: 'Follow In-Game Mode',
-      sigFree: 'Free (Always On)',
-      sigComms: 'Comms Console',
-      sigRimatomics: 'Rimatomics TACS',
-      refreshRate: 'Refresh Rate',
-      rateFast: 'Fast (150ms)',
-      rateNormal: 'Normal (300ms)',
-      rateEco: 'Eco (600ms)',
-      coords: 'Coordinates',
-      attackAlerts: 'Attack Alerts (WebUI)',
-      secTerrain: 'Terrain Rendering',
-      showFog: 'Fogged Areas',
-      greenify: 'Draw Plants',
-      realBuildings: 'Real Building Colour',
-      naturalTerrain: 'Real Terrain Colour',
-      naturalPlantCol: 'Real Plant Colour',
-      colGround: 'Ground',
-      colPlants: 'Plants',
-      colEdifice: 'Edifice',
-      colWater: 'Water',
-      colFog: 'Fog',
-      secLayers: 'Tactical Layers',
-      colonists: 'Colonists',
-      hostiles: 'Hostiles',
-      prisoners: 'Prisoners',
-      friendlies: 'Friendlies',
-      colonyAnimals: 'Colony Animals',
-      predators: 'Predators',
-      wildlife: 'Wildlife',
-      fires: 'Fires',
-      smallArms: 'Small Arms',
-      projectiles: 'Mortars / Pods',
-      factionColours: 'Faction Colours',
-      secMarkers: 'Markers & Scale',
-      icoScale: 'Icon Scale',
-      icoScaleColonist: 'Colonist Scale',
-      style0: 'Dot + Centre',
-      style1: 'Dot',
-      style2: 'Diamond',
-      style3: 'Egg',
-      style4: 'Ring',
-      style5: 'Silhouette',
-      style6: 'Predator Icon',
-      pausedTag: 'Paused',
-      mainMenuTag: 'Main Menu',
-      worldTag: 'World',
-      anchorPill: 'Anchor: {0}, {1}',
-      locatorPill: 'Finder: {0} ({1})',
-      locatorEmpty: 'Finder: Select a thing in-game'
-    }
+  // Compact English offline fallback (overridden at runtime by RimWorld Keyed XML via OmniScreen)
+  var FALLBACK_STRINGS = {
+    anchor: 'Anchor',
+    anchorTip: 'Save current camera position and zoom; click minimap while active to jump back',
+    locator: 'Locator',
+    locatorTip: 'Highlight all things on map matching the currently selected thing',
+    zoomGroupAria: 'Zoom',
+    zoomOut: 'Zoom Out',
+    zoomReset: 'Reset Zoom (1.0x)',
+    zoomIn: 'Zoom In',
+    settings: 'Settings',
+    settingsTip: 'Independent WebUI settings (does not affect in-game settings)',
+    retry: 'Retry',
+    waitingMap: 'Waiting for Colony Map',
+    waitingMapDesc: 'Load a save and enter a map view to display the live minimap.',
+    worldViewTitle: 'World Map Active',
+    worldViewDesc: 'Return to a colony map to resume live tactical tracking.',
+    noSignal: 'No Signal',
+    noSignalComms: 'Requires a powered comms console',
+    noSignalTacs: 'Requires an active Rimatomics TACS radar',
+    openWebSettings: 'Open WebUI Settings',
+    pausedTag: 'Paused',
+    mainMenuTag: 'Main Menu',
+    worldTag: 'World',
+    errSchemaMismatch: 'API schema mismatch: missing "inGame" field',
+    errApi: 'Mint Minimap API error: {0}',
+    errCameraJump: 'Camera jump failed: {0}',
+    drawerAria: 'WebUI Minimap Settings',
+    drawerTitle: 'Independent WebUI Settings',
+    drawerSubtitle: 'Stored locally in browser; never alters in-game minimap settings',
+    reset: 'Reset',
+    closeAria: 'Close',
+    secGeneral: 'Mode & General',
+    signalMode: 'Signal Mode',
+    sigFollow: 'Follow In-Game Mode',
+    sigFree: 'Free (Always On)',
+    sigComms: 'Comms Console',
+    sigRimatomics: 'Rimatomics TACS',
+    refreshRate: 'Refresh Rate',
+    rateFast: 'Fast (150ms)',
+    rateNormal: 'Normal (300ms)',
+    rateEco: 'Eco (600ms)',
+    coords: 'Coordinates',
+    attackAlerts: 'Attack Alerts (WebUI)',
+    secTerrain: 'Terrain Rendering',
+    showFog: 'Fogged Areas',
+    greenify: 'Draw Plants',
+    realBuildings: 'Real Building Colour',
+    naturalTerrain: 'Real Terrain Colour',
+    naturalPlantCol: 'Real Plant Colour',
+    colGround: 'Ground',
+    colPlants: 'Plants',
+    colEdifice: 'Edifice',
+    colWater: 'Water',
+    colFog: 'Fog',
+    secLayers: 'Tactical Layers',
+    colonists: 'Colonists',
+    hostiles: 'Hostiles',
+    prisoners: 'Prisoners',
+    friendlies: 'Friendlies',
+    colonyAnimals: 'Colony Animals',
+    predators: 'Predators',
+    wildlife: 'Wildlife',
+    fires: 'Fires',
+    smallArms: 'Small Arms',
+    projectiles: 'Mortars / Pods',
+    factionColours: 'Faction Colours',
+    secMarkers: 'Markers & Scale',
+    icoScale: 'Icon Scale',
+    icoScaleColonist: 'Colonist Scale',
+    style0: 'Dot + Centre',
+    style1: 'Dot',
+    style2: 'Diamond',
+    style3: 'Egg',
+    style4: 'Ring',
+    style5: 'Silhouette',
+    style6: 'Predator Icon',
+    anchorPill: 'Anchor: {0}, {1}',
+    locatorPill: 'Finder: {0} ({1})',
+    locatorEmpty: 'Finder: Select a thing in-game'
   };
 
-  function detectLang() {
-    try {
-      var qLang = new URLSearchParams(window.location.search).get('lang');
-      if (qLang && qLang.toLowerCase().indexOf('en') === 0) return 'en';
-      if (qLang && qLang.toLowerCase().indexOf('zh') === 0) return 'zh';
-    } catch (_) {}
-    var nav = (navigator.language || 'zh').toLowerCase();
-    return nav.indexOf('zh') === 0 ? 'zh' : 'en';
+  var activeStrings = Object.assign({}, FALLBACK_STRINGS);
+
+  function formatTemplate(template, args) {
+    if (window.OmniScreen && typeof window.OmniScreen.formatString === 'function') {
+      return window.OmniScreen.formatString.apply(window.OmniScreen, [template].concat(args));
+    }
+    var str = String(template);
+    return str.replace(/\{(\d+)\}/g, function (match, idxStr) {
+      var idx = Number(idxStr);
+      if (idx >= 0 && idx < args.length && args[idx] !== undefined && args[idx] !== null) {
+        return String(args[idx]);
+      }
+      return match;
+    });
   }
 
-  var currentLang = detectLang();
   function t(key) {
-    var dict = I18N[currentLang] || I18N.zh;
-    var s = dict[key] !== undefined ? dict[key] : (I18N.zh[key] || key);
-    for (var i = 1; i < arguments.length; i++) {
-      s = s.replace('{' + (i - 1) + '}', String(arguments[i]));
+    var tpl = activeStrings[key] !== undefined
+      ? activeStrings[key]
+      : (FALLBACK_STRINGS[key] !== undefined ? FALLBACK_STRINGS[key] : key);
+    if (arguments.length <= 1) {
+      return String(tpl);
     }
-    return s;
+    var args = Array.prototype.slice.call(arguments, 1);
+    return formatTemplate(tpl, args);
+  }
+
+  function getRequestedLangParam() {
+    try {
+      var q = new URLSearchParams(window.location.search).get('lang');
+      return typeof q === 'string' ? q.trim() : '';
+    } catch (_) {
+      return '';
+    }
   }
 
   function createDefaultSettings() {
@@ -537,7 +486,7 @@
         fetchInFlight = false;
         if (!data || typeof data !== 'object' || data.inGame === undefined) {
           console.warn('[MintMinimap] Unexpected /state payload keys:', data ? Object.keys(data) : data);
-          showError('API schema mismatch: missing "inGame" field');
+          showError(t('errSchemaMismatch'));
           return;
         }
         clearError();
@@ -561,7 +510,7 @@
       .catch(function (err) {
         fetchInFlight = false;
         console.warn('[MintMinimap] GET /state failed:', err);
-        showError('Mint Minimap API error: ' + (err && err.message ? err.message : String(err)));
+        showError(t('errApi', err && err.message ? err.message : String(err)));
       });
   }
 
@@ -678,7 +627,7 @@
       })
       .catch(function (err) {
         console.warn('[MintMinimap] POST /camera/set failed:', err);
-        showError('Camera jump failed: ' + (err && err.message ? err.message : String(err)));
+        showError(t('errCameraJump', err && err.message ? err.message : String(err)));
       });
   }
 
@@ -1419,6 +1368,78 @@
       var tk = titled[j].getAttribute('data-i18n-title');
       if (tk) titled[j].setAttribute('title', t(tk));
     }
+    var placeholders = document.querySelectorAll('[data-i18n-placeholder]');
+    for (var p = 0; p < placeholders.length; p++) {
+      var pk = placeholders[p].getAttribute('data-i18n-placeholder');
+      if (pk) placeholders[p].setAttribute('placeholder', t(pk));
+    }
+    var ariaLabels = document.querySelectorAll('[data-i18n-aria-label]');
+    for (var a = 0; a < ariaLabels.length; a++) {
+      var ak = ariaLabels[a].getAttribute('data-i18n-aria-label');
+      if (ak) ariaLabels[a].setAttribute('aria-label', t(ak));
+    }
+  }
+
+  function applyTranslationsPayload(payload) {
+    if (!payload || typeof payload !== 'object' || !payload.strings || typeof payload.strings !== 'object') {
+      return;
+    }
+    var incoming = payload.strings;
+    var keys = Object.keys(incoming);
+    if (keys.length === 0) {
+      return;
+    }
+    activeStrings = Object.assign({}, FALLBACK_STRINGS);
+    for (var i = 0; i < keys.length; i++) {
+      var k = keys[i];
+      if (typeof incoming[k] === 'string' && incoming[k].length > 0) {
+        activeStrings[k] = incoming[k];
+      }
+    }
+    if (typeof payload.langCode === 'string' && payload.langCode.trim()) {
+      document.documentElement.lang = payload.langCode.trim();
+    }
+    applyI18n();
+    buildMarkerRowsDom();
+    redrawAllMarkerPreviews();
+    updateHudAndOverlays();
+  }
+
+  function loadNativeTranslations() {
+    var requestedLang = getRequestedLangParam();
+    var promise = null;
+
+    if (window.OmniScreen && typeof window.OmniScreen.getTranslations === 'function') {
+      var opts = requestedLang ? { lang: requestedLang } : undefined;
+      promise = window.OmniScreen.getTranslations(I18N_PREFIX, opts);
+    } else if (window.OmniScreen && typeof window.fetch === 'function') {
+      var query = '?prefix=' + encodeURIComponent(I18N_PREFIX) +
+        (requestedLang ? '&lang=' + encodeURIComponent(requestedLang) : '');
+      promise = window
+        .fetch(URL_OMNI_I18N + query, { method: 'GET', credentials: 'same-origin' })
+        .then(function (res) {
+          if (!res || !res.ok) return null;
+          var ctype = res.headers && res.headers.get('content-type');
+          if (ctype && ctype.toLowerCase().indexOf('json') < 0) return null;
+          return res.json();
+        })
+        .catch(function (err) {
+          console.debug('[MintMinimap] Optional OmniScreen i18n endpoint unavailable, using offline fallback:', err && err.message ? err.message : err);
+          return null;
+        });
+    }
+
+    if (!promise || typeof promise.then !== 'function') {
+      return;
+    }
+
+    promise
+      .then(function (payload) {
+        applyTranslationsPayload(payload);
+      })
+      .catch(function (err) {
+        console.debug('[MintMinimap] Failed to apply native translations, keeping offline fallback:', err && err.message ? err.message : err);
+      });
   }
 
   // Adaptive icon brightness for light/dark button text polarity
@@ -1525,6 +1546,7 @@
   syncToolbarState();
   preloadNamedSprites();
   initOmniScreenIntegration();
+  loadNativeTranslations();
   setTimeout(syncIconContrast, 30);
   startPolling();
 })();
