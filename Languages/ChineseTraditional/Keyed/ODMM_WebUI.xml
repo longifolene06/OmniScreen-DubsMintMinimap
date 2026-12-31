@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Toolbar & Zoom -->
+  <ODMMUI_anchor>錨點</ODMMUI_anchor>
+  <ODMMUI_anchorTip>鎖定目前遊戲相機位置與縮放；開啟後點擊小地圖將一鍵跳回錨點</ODMMUI_anchorTip>
+  <ODMMUI_locator>同物定位</ODMMUI_locator>
+  <ODMMUI_locatorTip>高亮地圖上所有與遊戲內目前選取物體同類型的物體</ODMMUI_locatorTip>
+  <ODMMUI_zoomGroupAria>縮放控制</ODMMUI_zoomGroupAria>
+  <ODMMUI_zoomOut>縮小</ODMMUI_zoomOut>
+  <ODMMUI_zoomReset>重設縮放 (1.0x)</ODMMUI_zoomReset>
+  <ODMMUI_zoomIn>放大</ODMMUI_zoomIn>
+  <ODMMUI_settings>設定</ODMMUI_settings>
+  <ODMMUI_settingsTip>網頁端獨立設定（不影響遊戲內 Dubs Mint Minimap 設定）</ODMMUI_settingsTip>
+
+  <!-- Status, Overlays & Diagnostics -->
+  <ODMMUI_retry>重試</ODMMUI_retry>
+  <ODMMUI_waitingMap>等待進入殖民地地圖</ODMMUI_waitingMap>
+  <ODMMUI_waitingMapDesc>載入存檔並切換至地圖畫面後，小地圖將自動同步顯示。</ODMMUI_waitingMapDesc>
+  <ODMMUI_worldViewTitle>目前位於世界地圖</ODMMUI_worldViewTitle>
+  <ODMMUI_worldViewDesc>切回殖民地地圖後自動恢復即時戰術檢視。</ODMMUI_worldViewDesc>
+  <ODMMUI_noSignal>無訊號</ODMMUI_noSignal>
+  <ODMMUI_noSignalComms>目前訊號模式需要已供電的通訊台</ODMMUI_noSignalComms>
+  <ODMMUI_noSignalTacs>目前訊號模式需要運作中的「邊緣核能」警戒雷達 (TACS)</ODMMUI_noSignalTacs>
+  <ODMMUI_openWebSettings>開啟網頁獨立設定</ODMMUI_openWebSettings>
+  <ODMMUI_pausedTag>已暫停</ODMMUI_pausedTag>
+  <ODMMUI_mainMenuTag>主選單</ODMMUI_mainMenuTag>
+  <ODMMUI_worldTag>世界地圖</ODMMUI_worldTag>
+  <ODMMUI_errSchemaMismatch>介面資料結構異常：缺少 "inGame" 欄位</ODMMUI_errSchemaMismatch>
+  <ODMMUI_errApi>Mint Minimap 介面請求失敗：{0}</ODMMUI_errApi>
+  <ODMMUI_errCameraJump>視角跳轉失敗：{0}</ODMMUI_errCameraJump>
+
+  <!-- Independent WebUI Settings Drawer -->
+  <ODMMUI_drawerAria>網頁端小地圖獨立設定</ODMMUI_drawerAria>
+  <ODMMUI_drawerTitle>網頁端獨立設定</ODMMUI_drawerTitle>
+  <ODMMUI_drawerSubtitle>僅作用於本網頁小地圖，不影響遊戲內原設定</ODMMUI_drawerSubtitle>
+  <ODMMUI_reset>重設</ODMMUI_reset>
+  <ODMMUI_closeAria>關閉</ODMMUI_closeAria>
+  <ODMMUI_secGeneral>模式與一般</ODMMUI_secGeneral>
+  <ODMMUI_signalMode>訊號模式</ODMMUI_signalMode>
+  <ODMMUI_sigFollow>跟隨遊戲模式</ODMMUI_sigFollow>
+  <ODMMUI_sigFree>無條件（自由）</ODMMUI_sigFree>
+  <ODMMUI_sigComms>需供電通訊台</ODMMUI_sigComms>
+  <ODMMUI_sigRimatomics>需邊緣核能警戒雷達</ODMMUI_sigRimatomics>
+  <ODMMUI_refreshRate>更新頻率</ODMMUI_refreshRate>
+  <ODMMUI_rateFast>流暢 (150ms)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>標準 (300ms)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>節能 (600ms)</ODMMUI_rateEco>
+  <ODMMUI_coords>顯示相機座標</ODMMUI_coords>
+  <ODMMUI_attackAlerts>襲擊警報（網頁獨立）</ODMMUI_attackAlerts>
+  <ODMMUI_secTerrain>底圖渲染</ODMMUI_secTerrain>
+  <ODMMUI_showFog>未探索區域（戰爭迷霧）</ODMMUI_showFog>
+  <ODMMUI_greenify>描繪植物</ODMMUI_greenify>
+  <ODMMUI_realBuildings>實際建築顏色</ODMMUI_realBuildings>
+  <ODMMUI_naturalTerrain>實際地面顏色</ODMMUI_naturalTerrain>
+  <ODMMUI_naturalPlantCol>實際植物顏色</ODMMUI_naturalPlantCol>
+  <ODMMUI_colGround>地面</ODMMUI_colGround>
+  <ODMMUI_colPlants>植物</ODMMUI_colPlants>
+  <ODMMUI_colEdifice>建築</ODMMUI_colEdifice>
+  <ODMMUI_colWater>水體</ODMMUI_colWater>
+  <ODMMUI_colFog>迷霧</ODMMUI_colFog>
+  <ODMMUI_secLayers>圖層顯示</ODMMUI_secLayers>
+  <ODMMUI_colonists>殖民者</ODMMUI_colonists>
+  <ODMMUI_hostiles>敵人</ODMMUI_hostiles>
+  <ODMMUI_prisoners>囚犯</ODMMUI_prisoners>
+  <ODMMUI_friendlies>盟友</ODMMUI_friendlies>
+  <ODMMUI_colonyAnimals>殖民地動物</ODMMUI_colonyAnimals>
+  <ODMMUI_predators>捕食者</ODMMUI_predators>
+  <ODMMUI_wildlife>野生動物</ODMMUI_wildlife>
+  <ODMMUI_fires>火焰</ODMMUI_fires>
+  <ODMMUI_smallArms>發射物</ODMMUI_smallArms>
+  <ODMMUI_projectiles>投射物/空投</ODMMUI_projectiles>
+  <ODMMUI_factionColours>區分派系顏色</ODMMUI_factionColours>
+  <ODMMUI_secMarkers>標識樣式與大小</ODMMUI_secMarkers>
+  <ODMMUI_icoScale>標識大小</ODMMUI_icoScale>
+  <ODMMUI_icoScaleColonist>殖民者標識大小</ODMMUI_icoScaleColonist>
+  <ODMMUI_style0>帶心圓點</ODMMUI_style0>
+  <ODMMUI_style1>圓點</ODMMUI_style1>
+  <ODMMUI_style2>菱形</ODMMUI_style2>
+  <ODMMUI_style3>蛋形</ODMMUI_style3>
+  <ODMMUI_style4>圓環</ODMMUI_style4>
+  <ODMMUI_style5>剪影</ODMMUI_style5>
+  <ODMMUI_style6>捕食者圖示</ODMMUI_style6>
+
+  <!-- Dynamic HUD Pills -->
+  <ODMMUI_anchorPill>錨點: {0}, {1}</ODMMUI_anchorPill>
+  <ODMMUI_locatorPill>定位: {0} ({1})</ODMMUI_locatorPill>
+  <ODMMUI_locatorEmpty>定位: 請在遊戲內選取物體</ODMMUI_locatorEmpty>
+</LanguageData>

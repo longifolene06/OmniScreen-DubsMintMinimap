@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Toolbar & Zoom -->
+  <ODMMUI_anchor>Якорь</ODMMUI_anchor>
+  <ODMMUI_anchorTip>Запомнить текущую позицию и масштаб камеры; при активном якоре клик по миникарте вернёт камеру сюда</ODMMUI_anchorTip>
+  <ODMMUI_locator>Поиск</ODMMUI_locator>
+  <ODMMUI_locatorTip>Подсветить на карте все объекты того же типа, что и выбранный в игре</ODMMUI_locatorTip>
+  <ODMMUI_zoomGroupAria>Масштаб</ODMMUI_zoomGroupAria>
+  <ODMMUI_zoomOut>Уменьшить</ODMMUI_zoomOut>
+  <ODMMUI_zoomReset>Сбросить масштаб (1.0x)</ODMMUI_zoomReset>
+  <ODMMUI_zoomIn>Увеличить</ODMMUI_zoomIn>
+  <ODMMUI_settings>Настройки</ODMMUI_settings>
+  <ODMMUI_settingsTip>Независимые настройки WebUI (не влияют на настройки в игре)</ODMMUI_settingsTip>
+
+  <!-- Status, Overlays & Diagnostics -->
+  <ODMMUI_retry>Повторить</ODMMUI_retry>
+  <ODMMUI_waitingMap>Ожидание карты поселения</ODMMUI_waitingMap>
+  <ODMMUI_waitingMapDesc>Загрузите сохранение и перейдите на карту поселения для отображения миникарты.</ODMMUI_waitingMapDesc>
+  <ODMMUI_worldViewTitle>Открыта карта мира</ODMMUI_worldViewTitle>
+  <ODMMUI_worldViewDesc>Вернитесь на карту поселения для продолжения наблюдения.</ODMMUI_worldViewDesc>
+  <ODMMUI_noSignal>Нет сигнала</ODMMUI_noSignal>
+  <ODMMUI_noSignalComms>Требуется запитанная консоль связи</ODMMUI_noSignalComms>
+  <ODMMUI_noSignalTacs>Требуется активный радар Rimatomics TACS</ODMMUI_noSignalTacs>
+  <ODMMUI_openWebSettings>Открыть настройки WebUI</ODMMUI_openWebSettings>
+  <ODMMUI_pausedTag>Пауза</ODMMUI_pausedTag>
+  <ODMMUI_mainMenuTag>Главное меню</ODMMUI_mainMenuTag>
+  <ODMMUI_worldTag>Карта мира</ODMMUI_worldTag>
+  <ODMMUI_errSchemaMismatch>Ошибка схемы API: отсутствует поле "inGame"</ODMMUI_errSchemaMismatch>
+  <ODMMUI_errApi>Ошибка API Mint Minimap: {0}</ODMMUI_errApi>
+  <ODMMUI_errCameraJump>Не удалось переместить камеру: {0}</ODMMUI_errCameraJump>
+
+  <!-- Independent WebUI Settings Drawer -->
+  <ODMMUI_drawerAria>Независимые настройки миникарты WebUI</ODMMUI_drawerAria>
+  <ODMMUI_drawerTitle>Настройки WebUI</ODMMUI_drawerTitle>
+  <ODMMUI_drawerSubtitle>Хранятся в браузере и не меняют настройки миникарты в игре</ODMMUI_drawerSubtitle>
+  <ODMMUI_reset>Сброс</ODMMUI_reset>
+  <ODMMUI_closeAria>Закрыть</ODMMUI_closeAria>
+  <ODMMUI_secGeneral>Режим и общие</ODMMUI_secGeneral>
+  <ODMMUI_signalMode>Режим сигнала</ODMMUI_signalMode>
+  <ODMMUI_sigFollow>Как в игре</ODMMUI_sigFollow>
+  <ODMMUI_sigFree>Свободный (всегда)</ODMMUI_sigFree>
+  <ODMMUI_sigComms>Консоль связи</ODMMUI_sigComms>
+  <ODMMUI_sigRimatomics>Rimatomics TACS</ODMMUI_sigRimatomics>
+  <ODMMUI_refreshRate>Частота обновления</ODMMUI_refreshRate>
+  <ODMMUI_rateFast>Быстро (150мс)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>Обычно (300мс)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>Экономно (600мс)</ODMMUI_rateEco>
+  <ODMMUI_coords>Координаты камеры</ODMMUI_coords>
+  <ODMMUI_attackAlerts>Тревога атаки (WebUI)</ODMMUI_attackAlerts>
+  <ODMMUI_secTerrain>Отрисовка карты</ODMMUI_secTerrain>
+  <ODMMUI_showFog>Туман войны</ODMMUI_showFog>
+  <ODMMUI_greenify>Показывать растения</ODMMUI_greenify>
+  <ODMMUI_realBuildings>Реальный цвет построек</ODMMUI_realBuildings>
+  <ODMMUI_naturalTerrain>Реальный цвет рельефа</ODMMUI_naturalTerrain>
+  <ODMMUI_naturalPlantCol>Реальный цвет растений</ODMMUI_naturalPlantCol>
+  <ODMMUI_colGround>Земля</ODMMUI_colGround>
+  <ODMMUI_colPlants>Растения</ODMMUI_colPlants>
+  <ODMMUI_colEdifice>Постройки</ODMMUI_colEdifice>
+  <ODMMUI_colWater>Вода</ODMMUI_colWater>
+  <ODMMUI_colFog>Туман</ODMMUI_colFog>
+  <ODMMUI_secLayers>Слои объектов</ODMMUI_secLayers>
+  <ODMMUI_colonists>Поселенцы</ODMMUI_colonists>
+  <ODMMUI_hostiles>Враги</ODMMUI_hostiles>
+  <ODMMUI_prisoners>Пленники</ODMMUI_prisoners>
+  <ODMMUI_friendlies>Союзники</ODMMUI_friendlies>
+  <ODMMUI_colonyAnimals>Питомцы</ODMMUI_colonyAnimals>
+  <ODMMUI_predators>Хищники</ODMMUI_predators>
+  <ODMMUI_wildlife>Дикие звери</ODMMUI_wildlife>
+  <ODMMUI_fires>Огонь</ODMMUI_fires>
+  <ODMMUI_smallArms>Выстрелы</ODMMUI_smallArms>
+  <ODMMUI_projectiles>Снаряды / капсулы</ODMMUI_projectiles>
+  <ODMMUI_factionColours>Цвета фракций</ODMMUI_factionColours>
+  <ODMMUI_secMarkers>Маркеры и масштаб</ODMMUI_secMarkers>
+  <ODMMUI_icoScale>Масштаб иконок</ODMMUI_icoScale>
+  <ODMMUI_icoScaleColonist>Масштаб поселенцев</ODMMUI_icoScaleColonist>
+  <ODMMUI_style0>Точка с центром</ODMMUI_style0>
+  <ODMMUI_style1>Точка</ODMMUI_style1>
+  <ODMMUI_style2>Ромб</ODMMUI_style2>
+  <ODMMUI_style3>Овал</ODMMUI_style3>
+  <ODMMUI_style4>Кольцо</ODMMUI_style4>
+  <ODMMUI_style5>Силуэт</ODMMUI_style5>
+  <ODMMUI_style6>Иконка хищника</ODMMUI_style6>
+
+  <!-- Dynamic HUD Pills -->
+  <ODMMUI_anchorPill>Якорь: {0}, {1}</ODMMUI_anchorPill>
+  <ODMMUI_locatorPill>Поиск: {0} ({1})</ODMMUI_locatorPill>
+  <ODMMUI_locatorEmpty>Поиск: выберите объект в игре</ODMMUI_locatorEmpty>
+</LanguageData>

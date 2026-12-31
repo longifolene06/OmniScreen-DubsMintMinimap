@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Toolbar & Zoom -->
+  <ODMMUI_anchor>アンカー</ODMMUI_anchor>
+  <ODMMUI_anchorTip>現在のカメラ位置とズームを記憶し、有効時にミニマップをクリックするとその位置へ戻ります</ODMMUI_anchorTip>
+  <ODMMUI_locator>同種検索</ODMMUI_locator>
+  <ODMMUI_locatorTip>ゲーム内で選択中のものと同種のオブジェクトをマップ上で強調表示</ODMMUI_locatorTip>
+  <ODMMUI_zoomGroupAria>ズーム操作</ODMMUI_zoomGroupAria>
+  <ODMMUI_zoomOut>縮小</ODMMUI_zoomOut>
+  <ODMMUI_zoomReset>ズームをリセット (1.0x)</ODMMUI_zoomReset>
+  <ODMMUI_zoomIn>拡大</ODMMUI_zoomIn>
+  <ODMMUI_settings>設定</ODMMUI_settings>
+  <ODMMUI_settingsTip>WebUI 独自設定（ゲーム内の Dubs Mint Minimap 設定には影響しません）</ODMMUI_settingsTip>
+
+  <!-- Status, Overlays & Diagnostics -->
+  <ODMMUI_retry>再試行</ODMMUI_retry>
+  <ODMMUI_waitingMap>コロニーマップ待機中</ODMMUI_waitingMap>
+  <ODMMUI_waitingMapDesc>セーブを読み込んでマップ画面に入ると、ミニマップが自動で同期表示されます。</ODMMUI_waitingMapDesc>
+  <ODMMUI_worldViewTitle>ワールドマップ表示中</ODMMUI_worldViewTitle>
+  <ODMMUI_worldViewDesc>コロニーマップへ戻るとリアルタイム表示が再開されます。</ODMMUI_worldViewDesc>
+  <ODMMUI_noSignal>信号なし</ODMMUI_noSignal>
+  <ODMMUI_noSignalComms>通電した通信機が必要です</ODMMUI_noSignalComms>
+  <ODMMUI_noSignalTacs>稼働中の Rimatomics TACS レーダーが必要です</ODMMUI_noSignalTacs>
+  <ODMMUI_openWebSettings>WebUI 設定を開く</ODMMUI_openWebSettings>
+  <ODMMUI_pausedTag>一時停止</ODMMUI_pausedTag>
+  <ODMMUI_mainMenuTag>メインメニュー</ODMMUI_mainMenuTag>
+  <ODMMUI_worldTag>ワールド</ODMMUI_worldTag>
+  <ODMMUI_errSchemaMismatch>API 形式エラー："inGame" フィールドが見つかりません</ODMMUI_errSchemaMismatch>
+  <ODMMUI_errApi>Mint Minimap API エラー：{0}</ODMMUI_errApi>
+  <ODMMUI_errCameraJump>カメラ移動に失敗しました：{0}</ODMMUI_errCameraJump>
+
+  <!-- Independent WebUI Settings Drawer -->
+  <ODMMUI_drawerAria>WebUI ミニマップ独自設定</ODMMUI_drawerAria>
+  <ODMMUI_drawerTitle>WebUI 独自設定</ODMMUI_drawerTitle>
+  <ODMMUI_drawerSubtitle>ブラウザに個別保存され、ゲーム内設定は変更しません</ODMMUI_drawerSubtitle>
+  <ODMMUI_reset>リセット</ODMMUI_reset>
+  <ODMMUI_closeAria>閉じる</ODMMUI_closeAria>
+  <ODMMUI_secGeneral>モード・一般</ODMMUI_secGeneral>
+  <ODMMUI_signalMode>信号モード</ODMMUI_signalMode>
+  <ODMMUI_sigFollow>ゲーム内設定に従う</ODMMUI_sigFollow>
+  <ODMMUI_sigFree>常時有効（制限なし）</ODMMUI_sigFree>
+  <ODMMUI_sigComms>通信機が必要</ODMMUI_sigComms>
+  <ODMMUI_sigRimatomics>Rimatomics TACS が必要</ODMMUI_sigRimatomics>
+  <ODMMUI_refreshRate>更新間隔</ODMMUI_refreshRate>
+  <ODMMUI_rateFast>高速 (150ms)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>標準 (300ms)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>省電力 (600ms)</ODMMUI_rateEco>
+  <ODMMUI_coords>カメラ座標を表示</ODMMUI_coords>
+  <ODMMUI_attackAlerts>襲撃アラート（WebUI 独自）</ODMMUI_attackAlerts>
+  <ODMMUI_secTerrain>地形描画</ODMMUI_secTerrain>
+  <ODMMUI_showFog>未探索エリア（霧）</ODMMUI_showFog>
+  <ODMMUI_greenify>植物を描画</ODMMUI_greenify>
+  <ODMMUI_realBuildings>建物の実色を使用</ODMMUI_realBuildings>
+  <ODMMUI_naturalTerrain>地形の実色を使用</ODMMUI_naturalTerrain>
+  <ODMMUI_naturalPlantCol>植物の実色を使用</ODMMUI_naturalPlantCol>
+  <ODMMUI_colGround>地面</ODMMUI_colGround>
+  <ODMMUI_colPlants>植物</ODMMUI_colPlants>
+  <ODMMUI_colEdifice>建物</ODMMUI_colEdifice>
+  <ODMMUI_colWater>水辺</ODMMUI_colWater>
+  <ODMMUI_colFog>霧</ODMMUI_colFog>
+  <ODMMUI_secLayers>表示レイヤー</ODMMUI_secLayers>
+  <ODMMUI_colonists>入植者</ODMMUI_colonists>
+  <ODMMUI_hostiles>敵対</ODMMUI_hostiles>
+  <ODMMUI_prisoners>囚人</ODMMUI_prisoners>
+  <ODMMUI_friendlies>友好</ODMMUI_friendlies>
+  <ODMMUI_colonyAnimals>家畜</ODMMUI_colonyAnimals>
+  <ODMMUI_predators>捕食動物</ODMMUI_predators>
+  <ODMMUI_wildlife>野生動物</ODMMUI_wildlife>
+  <ODMMUI_fires>火災</ODMMUI_fires>
+  <ODMMUI_smallArms>小火器弾</ODMMUI_smallArms>
+  <ODMMUI_projectiles>迫撃砲弾・ポッド</ODMMUI_projectiles>
+  <ODMMUI_factionColours>派閥カラーで表示</ODMMUI_factionColours>
+  <ODMMUI_secMarkers>マーカーと倍率</ODMMUI_secMarkers>
+  <ODMMUI_icoScale>アイコン倍率</ODMMUI_icoScale>
+  <ODMMUI_icoScaleColonist>入植者倍率</ODMMUI_icoScaleColonist>
+  <ODMMUI_style0>芯付きドット</ODMMUI_style0>
+  <ODMMUI_style1>ドット</ODMMUI_style1>
+  <ODMMUI_style2>ひし形</ODMMUI_style2>
+  <ODMMUI_style3>たまご型</ODMMUI_style3>
+  <ODMMUI_style4>リング</ODMMUI_style4>
+  <ODMMUI_style5>シルエット</ODMMUI_style5>
+  <ODMMUI_style6>捕食者アイコン</ODMMUI_style6>
+
+  <!-- Dynamic HUD Pills -->
+  <ODMMUI_anchorPill>アンカー: {0}, {1}</ODMMUI_anchorPill>
+  <ODMMUI_locatorPill>検索: {0} ({1})</ODMMUI_locatorPill>
+  <ODMMUI_locatorEmpty>検索: ゲーム内で対象を選択</ODMMUI_locatorEmpty>
+</LanguageData>

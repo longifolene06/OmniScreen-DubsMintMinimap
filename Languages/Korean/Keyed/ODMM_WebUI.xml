@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Toolbar & Zoom -->
+  <ODMMUI_anchor>고정</ODMMUI_anchor>
+  <ODMMUI_anchorTip>현재 카메라 위치와 줌을 저장하고, 활성화 상태에서 미니맵을 클릭하면 저장된 위치로 돌아갑니다</ODMMUI_anchorTip>
+  <ODMMUI_locator>동종 탐색</ODMMUI_locator>
+  <ODMMUI_locatorTip>게임 내에서 현재 선택한 대상과 같은 종류의 모든 사물을 지도에 강조 표시합니다</ODMMUI_locatorTip>
+  <ODMMUI_zoomGroupAria>확대/축소</ODMMUI_zoomGroupAria>
+  <ODMMUI_zoomOut>축소</ODMMUI_zoomOut>
+  <ODMMUI_zoomReset>배율 초기화 (1.0x)</ODMMUI_zoomReset>
+  <ODMMUI_zoomIn>확대</ODMMUI_zoomIn>
+  <ODMMUI_settings>설정</ODMMUI_settings>
+  <ODMMUI_settingsTip>웹 전용 독립 설정 (게임 내 Dubs Mint Minimap 설정에 영향을 주지 않음)</ODMMUI_settingsTip>
+
+  <!-- Status, Overlays & Diagnostics -->
+  <ODMMUI_retry>재시도</ODMMUI_retry>
+  <ODMMUI_waitingMap>정착지 맵 대기 중</ODMMUI_waitingMap>
+  <ODMMUI_waitingMapDesc>세이브를 불러와 맵 화면으로 들어가면 미니맵이 자동으로 표시됩니다.</ODMMUI_waitingMapDesc>
+  <ODMMUI_worldViewTitle>세계 지도 표시 중</ODMMUI_worldViewTitle>
+  <ODMMUI_worldViewDesc>정착지 맵으로 돌아가면 실시간 표시가 재개됩니다.</ODMMUI_worldViewDesc>
+  <ODMMUI_noSignal>신호 없음</ODMMUI_noSignal>
+  <ODMMUI_noSignalComms>전원이 공급되는 통신기가 필요합니다</ODMMUI_noSignalComms>
+  <ODMMUI_noSignalTacs>작동 중인 Rimatomics TACS 레이더가 필요합니다</ODMMUI_noSignalTacs>
+  <ODMMUI_openWebSettings>웹 전용 설정 열기</ODMMUI_openWebSettings>
+  <ODMMUI_pausedTag>일시정지</ODMMUI_pausedTag>
+  <ODMMUI_mainMenuTag>메인 메뉴</ODMMUI_mainMenuTag>
+  <ODMMUI_worldTag>세계 지도</ODMMUI_worldTag>
+  <ODMMUI_errSchemaMismatch>API 스키마 불일치: "inGame" 필드가 없습니다</ODMMUI_errSchemaMismatch>
+  <ODMMUI_errApi>Mint Minimap API 오류: {0}</ODMMUI_errApi>
+  <ODMMUI_errCameraJump>카메라 이동 실패: {0}</ODMMUI_errCameraJump>
+
+  <!-- Independent WebUI Settings Drawer -->
+  <ODMMUI_drawerAria>웹 미니맵 독립 설정</ODMMUI_drawerAria>
+  <ODMMUI_drawerTitle>웹 전용 독립 설정</ODMMUI_drawerTitle>
+  <ODMMUI_drawerSubtitle>브라우저에 별도 저장되며 게임 내 설정을 변경하지 않습니다</ODMMUI_drawerSubtitle>
+  <ODMMUI_reset>초기화</ODMMUI_reset>
+  <ODMMUI_closeAria>닫기</ODMMUI_closeAria>
+  <ODMMUI_secGeneral>모드 및 일반</ODMMUI_secGeneral>
+  <ODMMUI_signalMode>신호 모드</ODMMUI_signalMode>
+  <ODMMUI_sigFollow>게임 내 설정 따르기</ODMMUI_sigFollow>
+  <ODMMUI_sigFree>자유 (항상 켜짐)</ODMMUI_sigFree>
+  <ODMMUI_sigComms>통신기 필요</ODMMUI_sigComms>
+  <ODMMUI_sigRimatomics>Rimatomics TACS 필요</ODMMUI_sigRimatomics>
+  <ODMMUI_refreshRate>갱신 주기</ODMMUI_refreshRate>
+  <ODMMUI_rateFast>빠름 (150ms)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>보통 (300ms)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>절전 (600ms)</ODMMUI_rateEco>
+  <ODMMUI_coords>카메라 좌표 표시</ODMMUI_coords>
+  <ODMMUI_attackAlerts>공격 경보 (웹 전용)</ODMMUI_attackAlerts>
+  <ODMMUI_secTerrain>지형 렌더링</ODMMUI_secTerrain>
+  <ODMMUI_showFog>안개 (미탐사 구역)</ODMMUI_showFog>
+  <ODMMUI_greenify>식물 그리기</ODMMUI_greenify>
+  <ODMMUI_realBuildings>실제 건물 색</ODMMUI_realBuildings>
+  <ODMMUI_naturalTerrain>실제 지형 색</ODMMUI_naturalTerrain>
+  <ODMMUI_naturalPlantCol>실제 식물 색</ODMMUI_naturalPlantCol>
+  <ODMMUI_colGround>땅</ODMMUI_colGround>
+  <ODMMUI_colPlants>식물</ODMMUI_colPlants>
+  <ODMMUI_colEdifice>건물</ODMMUI_colEdifice>
+  <ODMMUI_colWater>물</ODMMUI_colWater>
+  <ODMMUI_colFog>안개</ODMMUI_colFog>
+  <ODMMUI_secLayers>레이어 표시</ODMMUI_secLayers>
+  <ODMMUI_colonists>정착민</ODMMUI_colonists>
+  <ODMMUI_hostiles>적</ODMMUI_hostiles>
+  <ODMMUI_prisoners>죄수</ODMMUI_prisoners>
+  <ODMMUI_friendlies>동맹</ODMMUI_friendlies>
+  <ODMMUI_colonyAnimals>정착지 동물</ODMMUI_colonyAnimals>
+  <ODMMUI_predators>육식 동물</ODMMUI_predators>
+  <ODMMUI_wildlife>야생 동물</ODMMUI_wildlife>
+  <ODMMUI_fires>불</ODMMUI_fires>
+  <ODMMUI_smallArms>총탄</ODMMUI_smallArms>
+  <ODMMUI_projectiles>박격포탄 / 포드</ODMMUI_projectiles>
+  <ODMMUI_factionColours>세력 색깔</ODMMUI_factionColours>
+  <ODMMUI_secMarkers>마커 및 배율</ODMMUI_secMarkers>
+  <ODMMUI_icoScale>아이콘 배율</ODMMUI_icoScale>
+  <ODMMUI_icoScaleColonist>정착민 배율</ODMMUI_icoScaleColonist>
+  <ODMMUI_style0>중심점이 있는 점</ODMMUI_style0>
+  <ODMMUI_style1>점</ODMMUI_style1>
+  <ODMMUI_style2>마름모</ODMMUI_style2>
+  <ODMMUI_style3>달걀</ODMMUI_style3>
+  <ODMMUI_style4>고리</ODMMUI_style4>
+  <ODMMUI_style5>실루엣</ODMMUI_style5>
+  <ODMMUI_style6>육식 동물 아이콘</ODMMUI_style6>
+
+  <!-- Dynamic HUD Pills -->
+  <ODMMUI_anchorPill>고정: {0}, {1}</ODMMUI_anchorPill>
+  <ODMMUI_locatorPill>탐색: {0} ({1})</ODMMUI_locatorPill>
+  <ODMMUI_locatorEmpty>탐색: 게임 내에서 대상을 선택하세요</ODMMUI_locatorEmpty>
+</LanguageData>

@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <!-- Toolbar & Zoom -->
+  <ODMMUI_anchor>Ancre</ODMMUI_anchor>
+  <ODMMUI_anchorTip>Mémorise la position et le zoom actuels ; cliquez sur la minimap pour y revenir tant que l'ancre est active</ODMMUI_anchorTip>
+  <ODMMUI_locator>Repérer</ODMMUI_locator>
+  <ODMMUI_locatorTip>Marque sur la carte tous les objets du même type que l'objet sélectionné</ODMMUI_locatorTip>
+  <ODMMUI_zoomGroupAria>Zoom</ODMMUI_zoomGroupAria>
+  <ODMMUI_zoomOut>Dézoomer</ODMMUI_zoomOut>
+  <ODMMUI_zoomReset>Réinitialiser le zoom (1.0x)</ODMMUI_zoomReset>
+  <ODMMUI_zoomIn>Zoomer</ODMMUI_zoomIn>
+  <ODMMUI_settings>Options</ODMMUI_settings>
+  <ODMMUI_settingsTip>Paramètres WebUI indépendants (sans effet sur les options en jeu)</ODMMUI_settingsTip>
+
+  <!-- Status, Overlays & Diagnostics -->
+  <ODMMUI_retry>Réessayer</ODMMUI_retry>
+  <ODMMUI_waitingMap>En attente de la carte de colonie</ODMMUI_waitingMap>
+  <ODMMUI_waitingMapDesc>Chargez une partie et ouvrez une carte de colonie pour afficher la minimap.</ODMMUI_waitingMapDesc>
+  <ODMMUI_worldViewTitle>Carte du monde active</ODMMUI_worldViewTitle>
+  <ODMMUI_worldViewDesc>Revenez sur une carte de colonie pour reprendre le suivi en direct.</ODMMUI_worldViewDesc>
+  <ODMMUI_noSignal>Aucun signal</ODMMUI_noSignal>
+  <ODMMUI_noSignalComms>Nécessite une console de com alimentée</ODMMUI_noSignalComms>
+  <ODMMUI_noSignalTacs>Nécessite un radar TACS Rimatomics actif</ODMMUI_noSignalTacs>
+  <ODMMUI_openWebSettings>Ouvrir les options WebUI</ODMMUI_openWebSettings>
+  <ODMMUI_pausedTag>En pause</ODMMUI_pausedTag>
+  <ODMMUI_mainMenuTag>Menu principal</ODMMUI_mainMenuTag>
+  <ODMMUI_worldTag>Monde</ODMMUI_worldTag>
+  <ODMMUI_errSchemaMismatch>Schéma API inattendu : champ "inGame" manquant</ODMMUI_errSchemaMismatch>
+  <ODMMUI_errApi>Erreur API Mint Minimap : {0}</ODMMUI_errApi>
+  <ODMMUI_errCameraJump>Échec du déplacement caméra : {0}</ODMMUI_errCameraJump>
+
+  <!-- Independent WebUI Settings Drawer -->
+  <ODMMUI_drawerAria>Options WebUI de la minimap</ODMMUI_drawerAria>
+  <ODMMUI_drawerTitle>Options WebUI indépendantes</ODMMUI_drawerTitle>
+  <ODMMUI_drawerSubtitle>Enregistrées dans le navigateur ; ne modifient pas la minimap en jeu</ODMMUI_drawerSubtitle>
+  <ODMMUI_reset>Réinit.</ODMMUI_reset>
+  <ODMMUI_closeAria>Fermer</ODMMUI_closeAria>
+  <ODMMUI_secGeneral>Mode &amp; Général</ODMMUI_secGeneral>
+  <ODMMUI_signalMode>Mode de signal</ODMMUI_signalMode>
+  <ODMMUI_sigFollow>Suivre le jeu</ODMMUI_sigFollow>
+  <ODMMUI_sigFree>Libre (toujours actif)</ODMMUI_sigFree>
+  <ODMMUI_sigComms>Console de com</ODMMUI_sigComms>
+  <ODMMUI_sigRimatomics>TACS Rimatomics</ODMMUI_sigRimatomics>
+  <ODMMUI_refreshRate>Rafraîchissement</ODMMUI_refreshRate>
+  <ODMMUI_rateFast>Rapide (150ms)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>Normal (300ms)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>Éco (600ms)</ODMMUI_rateEco>
+  <ODMMUI_coords>Coordonnées</ODMMUI_coords>
+  <ODMMUI_attackAlerts>Alertes d'attaque (WebUI)</ODMMUI_attackAlerts>
+  <ODMMUI_secTerrain>Rendu du terrain</ODMMUI_secTerrain>
+  <ODMMUI_showFog>Brouillard de guerre</ODMMUI_showFog>
+  <ODMMUI_greenify>Dessiner les plantes</ODMMUI_greenify>
+  <ODMMUI_realBuildings>Couleur réelle des bâtiments</ODMMUI_realBuildings>
+  <ODMMUI_naturalTerrain>Couleur réelle du terrain</ODMMUI_naturalTerrain>
+  <ODMMUI_naturalPlantCol>Couleur réelle des plantes</ODMMUI_naturalPlantCol>
+  <ODMMUI_colGround>Sol</ODMMUI_colGround>
+  <ODMMUI_colPlants>Plantes</ODMMUI_colPlants>
+  <ODMMUI_colEdifice>Bâtiments</ODMMUI_colEdifice>
+  <ODMMUI_colWater>Eau</ODMMUI_colWater>
+  <ODMMUI_colFog>Brouillard</ODMMUI_colFog>
+  <ODMMUI_secLayers>Calques</ODMMUI_secLayers>
+  <ODMMUI_colonists>Colons</ODMMUI_colonists>
+  <ODMMUI_hostiles>Hostiles</ODMMUI_hostiles>
+  <ODMMUI_prisoners>Prisonniers</ODMMUI_prisoners>
+  <ODMMUI_friendlies>Amicaux</ODMMUI_friendlies>
+  <ODMMUI_colonyAnimals>Animaux colonie</ODMMUI_colonyAnimals>
+  <ODMMUI_predators>Prédateurs</ODMMUI_predators>
+  <ODMMUI_wildlife>Faune sauvage</ODMMUI_wildlife>
+  <ODMMUI_fires>Feux</ODMMUI_fires>
+  <ODMMUI_smallArms>Tirs légers</ODMMUI_smallArms>
+  <ODMMUI_projectiles>Mortiers / capsules</ODMMUI_projectiles>
+  <ODMMUI_factionColours>Couleurs de faction</ODMMUI_factionColours>
+  <ODMMUI_secMarkers>Marqueurs &amp; Échelle</ODMMUI_secMarkers>
+  <ODMMUI_icoScale>Taille des icônes</ODMMUI_icoScale>
+  <ODMMUI_icoScaleColonist>Taille des colons</ODMMUI_icoScaleColonist>
+  <ODMMUI_style0>Point avec centre</ODMMUI_style0>
+  <ODMMUI_style1>Point</ODMMUI_style1>
+  <ODMMUI_style2>Losange</ODMMUI_style2>
+  <ODMMUI_style3>Œuf</ODMMUI_style3>
+  <ODMMUI_style4>Anneau</ODMMUI_style4>
+  <ODMMUI_style5>Silhouette</ODMMUI_style5>
+  <ODMMUI_style6>Icône de prédateur</ODMMUI_style6>
+
+  <!-- Dynamic HUD Pills -->
+  <ODMMUI_anchorPill>Ancre : {0}, {1}</ODMMUI_anchorPill>
+  <ODMMUI_locatorPill>Repère : {0} ({1})</ODMMUI_locatorPill>
+  <ODMMUI_locatorEmpty>Repère : sélectionnez un objet en jeu</ODMMUI_locatorEmpty>
+</LanguageData>
