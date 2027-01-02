@@ -202,9 +202,34 @@ body.embedded-mode .minimap-shell {
 }
 
 .help-btn {
-  width: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 26px;
   padding: 0;
+  background: transparent;
+  border: none;
+  color: var(--text-muted, #a3a3a3);
+  font-size: 13px;
   font-weight: 700;
+  font-family: inherit;
+  line-height: 1;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: color 0.12s ease;
+}
+
+.help-btn:hover,
+.help-btn.is-active {
+  background: transparent;
+  border: none;
+  color: var(--text-header, #f2f2f2);
+}
+
+.help-btn:focus-visible {
+  outline: 1px solid var(--brand, #7b6036);
+  outline-offset: 1px;
 }
 
 .status-badge {
