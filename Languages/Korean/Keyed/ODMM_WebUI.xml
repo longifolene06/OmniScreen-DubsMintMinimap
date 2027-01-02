@@ -85,4 +85,12 @@
   <ODMMUI_anchorPill>고정: {0}, {1}</ODMMUI_anchorPill>
   <ODMMUI_locatorPill>탐색: {0} ({1})</ODMMUI_locatorPill>
   <ODMMUI_locatorEmpty>탐색: 게임 내에서 대상을 선택하세요</ODMMUI_locatorEmpty>
+
+  <!-- Help Popover -->
+  <ODMMUI_helpTip>게임 내 미니맵 숨기는 방법</ODMMUI_helpTip>
+  <ODMMUI_helpAria>게임 내 미니맵 숨기는 방법</ODMMUI_helpAria>
+  <ODMMUI_helpTitle>게임 내 미니맵 숨기기</ODMMUI_helpTitle>
+  <ODMMUI_helpIntro>게임 내 미니맵을 닫아도 이 WebUI 미니맵은 계속 실시간으로 갱신됩니다. 게임 내에서 숨기는 방법:</ODMMUI_helpIntro>
+  <ODMMUI_helpStepIcon>RimWorld 화면 오른쪽 아래 도구 모음의 미니맵 아이콘을 클릭하세요.</ODMMUI_helpStepIcon>
+  <ODMMUI_helpStepKey>또는 「설정 → 키보드 설정 → Mint Minimap」에서 전환 단축키를 지정할 수 있습니다.</ODMMUI_helpStepKey>
 </LanguageData>

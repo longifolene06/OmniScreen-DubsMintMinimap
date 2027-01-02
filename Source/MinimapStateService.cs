@@ -150,6 +150,7 @@ namespace OmniScreenDubsMintMinimap
         private static readonly Dictionary<int, DateTime> LastAlertPerMapUtc = new Dictionary<int, DateTime>();
 
         private static long _lastWebUiTicksUtc;
+        private static int _webUiEverConnected;
         private static List<ThingDef> _projectileDefs;
         private static DateTime _lastBusPulseUtc = DateTime.MinValue;
         private static long _lastPublishedTerrainVersion = -1;
@@ -169,6 +170,7 @@ namespace OmniScreenDubsMintMinimap
 
         public static void TouchWebUiLease()
         {
+            System.Threading.Interlocked.Exchange(ref _webUiEverConnected, 1);
             long nowTicks = DateTime.UtcNow.Ticks;
             long prevTicks = System.Threading.Interlocked.Exchange(ref _lastWebUiTicksUtc, nowTicks);
             if (prevTicks <= 0 || (new DateTime(nowTicks, DateTimeKind.Utc) - new DateTime(prevTicks, DateTimeKind.Utc)).TotalSeconds > LeaseDurationSeconds)
@@ -176,6 +178,8 @@ namespace OmniScreenDubsMintMinimap
                 MinimapTerrainService.MarkFullRebuildNeeded();
             }
         }
+
+        public static bool HasWebUiConnected => System.Threading.Volatile.Read(ref _webUiEverConnected) != 0;
 
         public static void RecordWebAttackAlert(IntVec3 pos, int mapId)
         {
@@ -205,10 +209,15 @@ namespace OmniScreenDubsMintMinimap
         }
 
         /// <summary>
-        /// 每帧由 MinimapRunner.Update() 调用：在有 OmniScreen 总线订阅者时按 1s 节拍发布轻量脉冲事件。
+        /// 每帧由 MinimapRunner.Update() 调用：检查网页连接提示弹窗，并在有 OmniScreen 总线订阅者时按 1s 节拍发布轻量脉冲事件。
         /// </summary>
         public static void PumpOnMainThread()
         {
+            if (HasWebUiConnected && IsWebUiLeaseActive)
+            {
+                Window_HideMinimapTip.TryShowOnWebConnect();
+            }
+
             int busClients = OmniScreenSoftBridge.OmniBusClientCount;
             if (busClients <= 0 && !IsWebUiLeaseActive)
                 return;

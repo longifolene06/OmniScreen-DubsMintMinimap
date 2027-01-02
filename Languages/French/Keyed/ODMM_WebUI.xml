@@ -85,4 +85,12 @@
   <ODMMUI_anchorPill>Ancre : {0}, {1}</ODMMUI_anchorPill>
   <ODMMUI_locatorPill>Repère : {0} ({1})</ODMMUI_locatorPill>
   <ODMMUI_locatorEmpty>Repère : sélectionnez un objet en jeu</ODMMUI_locatorEmpty>
+
+  <!-- Help Popover -->
+  <ODMMUI_helpTip>Comment masquer la minicarte en jeu</ODMMUI_helpTip>
+  <ODMMUI_helpAria>Comment masquer la minicarte en jeu</ODMMUI_helpAria>
+  <ODMMUI_helpTitle>Masquer la minicarte en jeu</ODMMUI_helpTitle>
+  <ODMMUI_helpIntro>Cette minicarte WebUI continue de se mettre à jour même lorsque la minicarte du jeu est masquée. Pour la masquer dans RimWorld :</ODMMUI_helpIntro>
+  <ODMMUI_helpStepIcon>Cliquez sur l'icône de minicarte dans la barre d'outils en bas à droite de RimWorld.</ODMMUI_helpStepIcon>
+  <ODMMUI_helpStepKey>Ou assignez un raccourci dans Options → Configuration du clavier → Mint Minimap.</ODMMUI_helpStepKey>
 </LanguageData>

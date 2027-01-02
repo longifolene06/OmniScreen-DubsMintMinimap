@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ODMM_SettingsCategory>OmniScreen - Dubs Mint Minimap</ODMM_SettingsCategory>
+  <ODMM_Settings_ShowHideHint>Показывать подсказку поверх миникарты при подключении WebUI</ODMM_Settings_ShowHideHint>
+  <ODMM_Hint_Title>Веб-миникарта подключена</ODMM_Hint_Title>
+  <ODMM_Hint_Body>Миникарта на втором экране продолжает обновляться, даже если скрыть эту внутриигровую миникарту.\n\nЧтобы скрыть её, нажмите значок миникарты на нижней правой панели инструментов RimWorld или назначьте клавишу в «Настройки → Настройка клавиш → Mint Minimap».</ODMM_Hint_Body>
+  <ODMM_Hint_DontShowAgain>Больше не показывать</ODMM_Hint_DontShowAgain>
+  <ODMM_Hint_GotIt>Понятно</ODMM_Hint_GotIt>
+</LanguageData>

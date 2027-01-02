@@ -85,4 +85,12 @@
   <ODMMUI_anchorPill>锚点: {0}, {1}</ODMMUI_anchorPill>
   <ODMMUI_locatorPill>定位: {0} ({1})</ODMMUI_locatorPill>
   <ODMMUI_locatorEmpty>定位: 请在游戏内选中物体</ODMMUI_locatorEmpty>
+
+  <!-- Help Popover -->
+  <ODMMUI_helpTip>如何关闭游戏内小地图</ODMMUI_helpTip>
+  <ODMMUI_helpAria>如何关闭游戏内小地图</ODMMUI_helpAria>
+  <ODMMUI_helpTitle>关闭游戏内小地图</ODMMUI_helpTitle>
+  <ODMMUI_helpIntro>关闭游戏内原小地图后，本副屏小地图依然会实时更新。在游戏内可通过以下方式隐藏原小地图：</ODMMUI_helpIntro>
+  <ODMMUI_helpStepIcon>点击 RimWorld 右下角工具栏中的小地图开关图标。</ODMMUI_helpStepIcon>
+  <ODMMUI_helpStepKey>或在「选项 → 键盘设置 → Mint Minimap」中绑定快捷开关按键。</ODMMUI_helpStepKey>
 </LanguageData>

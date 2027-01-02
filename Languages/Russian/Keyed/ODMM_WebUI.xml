@@ -85,4 +85,12 @@
   <ODMMUI_anchorPill>Якорь: {0}, {1}</ODMMUI_anchorPill>
   <ODMMUI_locatorPill>Поиск: {0} ({1})</ODMMUI_locatorPill>
   <ODMMUI_locatorEmpty>Поиск: выберите объект в игре</ODMMUI_locatorEmpty>
+
+  <!-- Help Popover -->
+  <ODMMUI_helpTip>Как скрыть внутриигровую миникарту</ODMMUI_helpTip>
+  <ODMMUI_helpAria>Как скрыть внутриигровую миникарту</ODMMUI_helpAria>
+  <ODMMUI_helpTitle>Скрыть миникарту в игре</ODMMUI_helpTitle>
+  <ODMMUI_helpIntro>Эта веб-миникарта продолжает обновляться, даже если скрыть миникарту в игре. Как скрыть её в RimWorld:</ODMMUI_helpIntro>
+  <ODMMUI_helpStepIcon>Нажмите значок миникарты на нижней правой панели инструментов RimWorld.</ODMMUI_helpStepIcon>
+  <ODMMUI_helpStepKey>Или назначьте клавишу в «Настройки → Настройка клавиш → Mint Minimap».</ODMMUI_helpStepKey>
 </LanguageData>

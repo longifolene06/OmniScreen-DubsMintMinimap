@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ODMM_SettingsCategory>OmniScreen - Dubs Mint Minimap</ODMM_SettingsCategory>
+  <ODMM_Settings_ShowHideHint>偵測到網頁副螢幕連線時，在遊戲內小地圖上顯示隱藏提示</ODMM_Settings_ShowHideHint>
+  <ODMM_Hint_Title>副螢幕小地圖已連線</ODMM_Hint_Title>
+  <ODMM_Hint_Body>現在可以放心關閉遊戲內小地圖，網頁副螢幕依然會即時同步更新。\n\n點擊 RimWorld 右下角工具列中的小地圖圖示即可隱藏，或在「選項 → 鍵盤設定 → Mint Minimap」綁定快速鍵。</ODMM_Hint_Body>
+  <ODMM_Hint_DontShowAgain>不再顯示</ODMM_Hint_DontShowAgain>
+  <ODMM_Hint_GotIt>我知道了</ODMM_Hint_GotIt>
+</LanguageData>

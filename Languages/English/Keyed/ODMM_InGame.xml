@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ODMM_SettingsCategory>OmniScreen - Dubs Mint Minimap</ODMM_SettingsCategory>
+  <ODMM_Settings_ShowHideHint>Show a tip on the in-game minimap when the WebUI connects</ODMM_Settings_ShowHideHint>
+  <ODMM_Hint_Title>WebUI Minimap Connected</ODMM_Hint_Title>
+  <ODMM_Hint_Body>The second-screen minimap keeps updating even when this in-game minimap is hidden.\n\nTo hide it, click the minimap icon on RimWorld's bottom-right toolbar, or bind a hotkey in Options → Keyboard Configuration → Mint Minimap.</ODMM_Hint_Body>
+  <ODMM_Hint_DontShowAgain>Don't show again</ODMM_Hint_DontShowAgain>
+  <ODMM_Hint_GotIt>Got it</ODMM_Hint_GotIt>
+</LanguageData>

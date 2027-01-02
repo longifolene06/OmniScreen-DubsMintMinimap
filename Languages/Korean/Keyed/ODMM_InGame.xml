@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ODMM_SettingsCategory>OmniScreen - Dubs Mint Minimap</ODMM_SettingsCategory>
+  <ODMM_Settings_ShowHideHint>WebUI 연결 시 게임 내 미니맵에 숨기기 안내 표시</ODMM_Settings_ShowHideHint>
+  <ODMM_Hint_Title>WebUI 미니맵 연결됨</ODMM_Hint_Title>
+  <ODMM_Hint_Body>이 게임 내 미니맵을 닫아도 보조 화면의 WebUI 미니맵은 계속 실시간으로 갱신됩니다.\n\nRimWorld 화면 오른쪽 아래 도구 모음의 미니맵 아이콘을 클릭하거나 「설정 → 키보드 설정 → Mint Minimap」에서 단축키를 지정해 숨길 수 있습니다.</ODMM_Hint_Body>
+  <ODMM_Hint_DontShowAgain>다시 표시 안 함</ODMM_Hint_DontShowAgain>
+  <ODMM_Hint_GotIt>알겠습니다</ODMM_Hint_GotIt>
+</LanguageData>

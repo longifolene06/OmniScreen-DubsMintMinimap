@@ -26,6 +26,8 @@ namespace OmniScreenDubsMintMinimap
         private static bool _dubsInitialized;
         private static FieldInfo _dubsSettingsField;
         private static FieldInfo _dubsPrereqModeField;
+        private static FieldInfo _dubsMinimapOpenField;
+        private static FieldInfo _dubsMinimapWindowField;
         private static Type _motePlayerPingType;
         private static FieldInfo _pingColField;
 
@@ -130,6 +132,13 @@ namespace OmniScreenDubsMintMinimap
                 if (settingsType != null)
                 {
                     _dubsPrereqModeField = settingsType.GetField("PrereqMode", BindingFlags.Public | BindingFlags.Instance);
+                    _dubsMinimapOpenField = settingsType.GetField("MinimapOpen", BindingFlags.Public | BindingFlags.Instance);
+                }
+
+                Type minimapWindowType = asm.GetType("DubsMintMinimap.MainTabWindow_MiniMap");
+                if (minimapWindowType != null)
+                {
+                    _dubsMinimapWindowField = minimapWindowType.GetField("minimapWindow", BindingFlags.Public | BindingFlags.Static);
                 }
 
                 _motePlayerPingType = asm.GetType("DubsMintMinimap.MotePlayerPing");
@@ -165,6 +174,48 @@ namespace OmniScreenDubsMintMinimap
             catch
             {
                 return 0;
+            }
+        }
+
+        /// <summary>
+        /// 查询游戏内原版 Dubs Mint Minimap 窗口当前是否处于打开状态及其屏幕矩形（仅用于弹窗定位与自动消退）。
+        /// </summary>
+        public static bool TryGetInGameMinimapState(out bool isOpen, out Rect windowRect)
+        {
+            isOpen = false;
+            windowRect = default;
+            EnsureDubsInit();
+
+            try
+            {
+                bool settingOpen = false;
+                if (_dubsSettingsField != null && _dubsMinimapOpenField != null)
+                {
+                    object settingsObj = _dubsSettingsField.GetValue(null);
+                    if (settingsObj != null && _dubsMinimapOpenField.GetValue(settingsObj) is bool b)
+                    {
+                        settingOpen = b;
+                    }
+                }
+
+                if (_dubsMinimapWindowField != null)
+                {
+                    Window win = _dubsMinimapWindowField.GetValue(null) as Window;
+                    if (win != null && win.IsOpen)
+                    {
+                        isOpen = settingOpen || win.IsOpen;
+                        windowRect = win.windowRect;
+                        return true;
+                    }
+                }
+
+                isOpen = settingOpen;
+                return false;
+            }
+            catch
+            {
+                isOpen = false;
+                return false;
             }
         }
 

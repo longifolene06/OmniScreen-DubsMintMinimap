@@ -34,6 +34,7 @@
           <img class="tool-icon" src="/api/v1/dubs-minimap/texture?name=MenuSett" alt="" width="16" height="16" />
           <span class="tool-label" data-i18n="settings">Settings</span>
         </button>
+        <button type="button" class="tool-btn help-btn" id="btn-help" aria-expanded="false" data-i18n-title="helpTip" data-i18n-aria-label="helpTip" title="How to hide the in-game minimap">?</button>
       </div>
     </header>
 
@@ -75,6 +76,29 @@
           <button type="button" class="tool-btn btn-primary" id="btn-nosignal-settings" data-i18n="openWebSettings">Open WebUI Settings</button>
         </div>
       </div>
+
+      <!-- Help Popover: How to hide the in-game minimap -->
+      <section class="help-popover is-hidden" id="help-popover" role="dialog" data-i18n-aria-label="helpAria" aria-label="How to hide the in-game minimap">
+        <div class="help-header">
+          <h2 class="help-title" data-i18n="helpTitle">Hide In-Game Minimap</h2>
+          <button type="button" class="tool-btn help-close" id="btn-close-help" data-i18n-aria-label="closeAria" aria-label="Close">✕</button>
+        </div>
+        <div class="help-body">
+          <p class="help-intro" data-i18n="helpIntro">This WebUI minimap keeps updating even when the in-game minimap is hidden. To hide it in RimWorld:</p>
+          <ol class="help-steps">
+            <li class="help-step">
+              <span class="help-icon-chip" aria-hidden="true">
+                <img class="help-inline-icon" src="/api/v1/dubs-minimap/texture?name=MinimapToggle" alt="" width="16" height="16" />
+              </span>
+              <span class="help-step-text" data-i18n="helpStepIcon">Click the minimap icon in RimWorld's bottom-right toolbar.</span>
+            </li>
+            <li class="help-step">
+              <span class="help-key-chip" aria-hidden="true">⌨</span>
+              <span class="help-step-text" data-i18n="helpStepKey">Or bind a toggle hotkey in Options → Keyboard Configuration → Mint Minimap.</span>
+            </li>
+          </ol>
+        </div>
+      </section>
 
       <!-- Independent WebUI Settings Drawer -->
       <aside class="settings-drawer is-hidden" id="settings-drawer" data-i18n-aria-label="drawerAria" aria-label="WebUI Minimap Settings">

@@ -85,4 +85,12 @@
   <ODMMUI_anchorPill>Anchor: {0}, {1}</ODMMUI_anchorPill>
   <ODMMUI_locatorPill>Finder: {0} ({1})</ODMMUI_locatorPill>
   <ODMMUI_locatorEmpty>Finder: Select a thing in-game</ODMMUI_locatorEmpty>
+
+  <!-- Help Popover -->
+  <ODMMUI_helpTip>How to hide the in-game minimap</ODMMUI_helpTip>
+  <ODMMUI_helpAria>How to hide the in-game minimap</ODMMUI_helpAria>
+  <ODMMUI_helpTitle>Hide In-Game Minimap</ODMMUI_helpTitle>
+  <ODMMUI_helpIntro>This WebUI minimap keeps updating even when the in-game minimap is hidden. To hide it in RimWorld:</ODMMUI_helpIntro>
+  <ODMMUI_helpStepIcon>Click the minimap icon in RimWorld's bottom-right toolbar.</ODMMUI_helpStepIcon>
+  <ODMMUI_helpStepKey>Or bind a toggle hotkey in Options → Keyboard Configuration → Mint Minimap.</ODMMUI_helpStepKey>
 </LanguageData>

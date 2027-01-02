@@ -27,6 +27,12 @@
     zoomIn: 'Zoom In',
     settings: 'Settings',
     settingsTip: 'Independent WebUI settings (does not affect in-game settings)',
+    helpTip: 'How to hide the in-game minimap',
+    helpAria: 'How to hide the in-game minimap',
+    helpTitle: 'Hide In-Game Minimap',
+    helpIntro: 'This WebUI minimap keeps updating even when the in-game minimap is hidden. To hide it in RimWorld:',
+    helpStepIcon: 'Click the minimap icon in RimWorld\'s bottom-right toolbar.',
+    helpStepKey: 'Or bind a toggle hotkey in Options → Keyboard Configuration → Mint Minimap.',
     retry: 'Retry',
     waitingMap: 'Waiting for Colony Map',
     waitingMapDesc: 'Load a save and enter a map view to display the live minimap.',
@@ -227,6 +233,9 @@
   var elBtnZoomIn = document.getElementById('btn-zoom-in');
   var elStatusBadge = document.getElementById('status-badge');
   var elBtnSettings = document.getElementById('btn-settings');
+  var elBtnHelp = document.getElementById('btn-help');
+  var elHelpPopover = document.getElementById('help-popover');
+  var elBtnCloseHelp = document.getElementById('btn-close-help');
   var elPillAnchor = document.getElementById('pill-anchor');
   var elPillLocator = document.getElementById('pill-locator');
   var elHudCoords = document.getElementById('hud-coords');
@@ -1179,7 +1188,20 @@
     fetchState();
   });
 
+  function setHelpOpen(open) {
+    if (!elHelpPopover || !elBtnHelp) return;
+    if (open) {
+      setDrawerOpen(false);
+    }
+    elHelpPopover.classList.toggle('is-hidden', !open);
+    elBtnHelp.classList.toggle('is-active', open);
+    elBtnHelp.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
   function setDrawerOpen(open) {
+    if (open && elHelpPopover && !elHelpPopover.classList.contains('is-hidden')) {
+      setHelpOpen(false);
+    }
     elDrawer.classList.toggle('is-hidden', !open);
     elBtnSettings.classList.toggle('is-active', open);
     elBtnSettings.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -1196,6 +1218,30 @@
   });
   elBtnNoSignalSettings.addEventListener('click', function () {
     setDrawerOpen(true);
+  });
+  if (elBtnHelp) {
+    elBtnHelp.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      setHelpOpen(elHelpPopover.classList.contains('is-hidden'));
+    });
+  }
+  if (elBtnCloseHelp) {
+    elBtnCloseHelp.addEventListener('click', function () {
+      setHelpOpen(false);
+    });
+  }
+  document.addEventListener('click', function (ev) {
+    if (!elHelpPopover || elHelpPopover.classList.contains('is-hidden')) return;
+    if (elHelpPopover.contains(ev.target) || (elBtnHelp && elBtnHelp.contains(ev.target))) return;
+    setHelpOpen(false);
+  });
+  document.addEventListener('keydown', function (ev) {
+    if (ev.key !== 'Escape') return;
+    if (elHelpPopover && !elHelpPopover.classList.contains('is-hidden')) {
+      setHelpOpen(false);
+    } else if (!elDrawer.classList.contains('is-hidden')) {
+      setDrawerOpen(false);
+    }
   });
   elBtnRetry.addEventListener('click', function () {
     fetchState();

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LanguageData>
+  <ODMM_SettingsCategory>OmniScreen - Dubs Mint Minimap</ODMM_SettingsCategory>
+  <ODMM_Settings_ShowHideHint>Afficher l'astuce sur la minicarte en jeu lors de la connexion WebUI</ODMM_Settings_ShowHideHint>
+  <ODMM_Hint_Title>Minicarte WebUI connectée</ODMM_Hint_Title>
+  <ODMM_Hint_Body>La minicarte sur le second écran continue de se mettre à jour même lorsque cette minicarte en jeu est masquée.\n\nPour la masquer, cliquez sur l'icône de minicarte dans la barre d'outils en bas à droite de RimWorld, ou assignez un raccourci dans Options → Configuration du clavier → Mint Minimap.</ODMM_Hint_Body>
+  <ODMM_Hint_DontShowAgain>Ne plus afficher</ODMM_Hint_DontShowAgain>
+  <ODMM_Hint_GotIt>Compris</ODMM_Hint_GotIt>
+</LanguageData>

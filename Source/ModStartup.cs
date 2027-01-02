@@ -11,18 +11,52 @@ using Verse;
 namespace OmniScreenDubsMintMinimap
 {
     /// <summary>
-    /// Mod 入口：记录根目录以便独立访问 /api/v1/dubs-minimap/ui 时定位静态前端资源。
+    /// 本伴生 Mod 独立设置（仅保存“不再显示网页连接后的隐藏小地图提示”，不写入存档）。
+    /// </summary>
+    public sealed class ODMMSettings : ModSettings
+    {
+        public bool SuppressHideMinimapHint;
+
+        public override void ExposeData()
+        {
+            base.ExposeData();
+            Scribe_Values.Look(ref SuppressHideMinimapHint, "suppressHideMinimapHint", false);
+        }
+    }
+
+    /// <summary>
+    /// Mod 入口：记录根目录以便独立访问静态前端，并托管轻量级 Mod 设置。
     /// </summary>
     public sealed class OmniScreenDubsMintMinimapMod : Mod
     {
         public static OmniScreenDubsMintMinimapMod Instance { get; private set; }
+        public static ODMMSettings Settings { get; private set; }
         public static string ModRootDir { get; private set; }
 
         public OmniScreenDubsMintMinimapMod(ModContentPack content)
             : base(content)
         {
             Instance = this;
+            Settings = GetSettings<ODMMSettings>();
             ModRootDir = content?.RootDir ?? string.Empty;
+        }
+
+        public override string SettingsCategory()
+        {
+            return "ODMM_SettingsCategory".Translate();
+        }
+
+        public override void DoSettingsWindowContents(Rect inRect)
+        {
+            if (Settings == null)
+                return;
+
+            var listing = new Listing_Standard();
+            listing.Begin(inRect);
+            bool showHint = !Settings.SuppressHideMinimapHint;
+            listing.CheckboxLabeled("ODMM_Settings_ShowHideHint".Translate(), ref showHint);
+            Settings.SuppressHideMinimapHint = !showHint;
+            listing.End();
         }
 
         public static string ResolveWebUiDir()
