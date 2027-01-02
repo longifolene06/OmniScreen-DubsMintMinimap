@@ -1705,16 +1705,79 @@
       });
   }
 
-  // Adaptive icon brightness for light/dark button text polarity
-  function syncIconContrast() {
-    var btns = document.querySelectorAll('.icon-btn');
-    for (var i = 0; i < btns.length; i++) {
-      var btn = btns[i];
-      var col = window.getComputedStyle(btn).color;
-      var m = col && col.match(/rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)/i);
-      if (!m) continue;
-      var lum = (0.2126 * Number(m[1]) + 0.7152 * Number(m[2]) + 0.0722 * Number(m[3])) / 255;
-      btn.classList.toggle('icons-dark', lum < 0.45);
+  function parseColorLuminance(raw) {
+    if (!raw || typeof raw !== 'string') return null;
+    var s = raw.trim().toLowerCase();
+    if (!s) return null;
+    var hex = s.match(/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/);
+    if (hex) {
+      var h = hex[1];
+      var r = h.length === 3 ? parseInt(h[0] + h[0], 16) : parseInt(h.slice(0, 2), 16);
+      var g = h.length === 3 ? parseInt(h[1] + h[1], 16) : parseInt(h.slice(2, 4), 16);
+      var b = h.length === 3 ? parseInt(h[2] + h[2], 16) : parseInt(h.slice(4, 6), 16);
+      return (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+    }
+    var rgb = s.match(/^rgba?\(\s*([\d.]+)\s*[,\s]\s*([\d.]+)\s*[,\s]\s*([\d.]+)/);
+    if (rgb) {
+      return (0.2126 * Number(rgb[1]) + 0.7152 * Number(rgb[2]) + 0.0722 * Number(rgb[3])) / 255;
+    }
+    return null;
+  }
+
+  // Adaptive icon polarity driven directly by CSS tokens (immune to color transition races)
+  function syncIconContrast(tokens) {
+    var root = document.documentElement;
+    var cs = window.getComputedStyle(root);
+    function readToken(name, fallback) {
+      var v = (tokens && typeof tokens[name] === 'string' && tokens[name].trim()) ||
+              (cs.getPropertyValue(name) || '').trim();
+      return v || fallback;
+    }
+    function polarity(colorStr, fallbackPolarity) {
+      var lum = parseColorLuminance(colorStr);
+      if (lum === null) return fallbackPolarity;
+      return lum < 0.45 ? 'dark' : 'light';
+    }
+    var isLightScheme = root.getAttribute('data-color-scheme') === 'light';
+    var defaultRest = isLightScheme ? '#2c241b' : '#f2eee6';
+    var defaultPrimary = isLightScheme ? '#fff9f0' : '#fff8e6';
+
+    var btnText = readToken('--btn-text', defaultRest);
+    var btnTextHover = readToken('--btn-text-hover', btnText);
+    var primaryText = readToken('--btn-primary-text', defaultPrimary);
+    var primaryTextHover = readToken('--btn-primary-text-hover', primaryText);
+
+    var restPol = polarity(btnText, isLightScheme ? 'dark' : 'light');
+    var activePol = polarity(primaryText, 'light');
+    root.setAttribute('data-icon-rest', restPol);
+    root.setAttribute('data-icon-hover', polarity(btnTextHover, restPol));
+    root.setAttribute('data-icon-active', activePol);
+    root.setAttribute('data-icon-active-hover', polarity(primaryTextHover, activePol));
+  }
+
+  function observeThemeStyleChanges() {
+    if (typeof window.MutationObserver !== 'function') return;
+    var rafPending = false;
+    function scheduleSync() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(function () {
+        rafPending = false;
+        syncIconContrast();
+      });
+    }
+    var rootObserver = new window.MutationObserver(scheduleSync);
+    rootObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-theme', 'data-color-scheme', 'style']
+    });
+    if (document.head) {
+      var headObserver = new window.MutationObserver(scheduleSync);
+      headObserver.observe(document.head, {
+        childList: true,
+        subtree: true,
+        characterData: true
+      });
     }
   }
 
@@ -1763,7 +1826,8 @@
         if (info && info.colorScheme) {
           document.documentElement.setAttribute('data-color-scheme', info.colorScheme);
         }
-        setTimeout(syncIconContrast, 20);
+        syncIconContrast(info && info.tokens);
+        window.requestAnimationFrame(function () { syncIconContrast(info && info.tokens); });
       }, { immediate: true });
     }
 
@@ -1815,7 +1879,8 @@
   syncToolbarState();
   preloadNamedSprites();
   initOmniScreenIntegration();
+  observeThemeStyleChanges();
   loadNativeTranslations();
-  setTimeout(syncIconContrast, 30);
+  syncIconContrast();
   startPolling();
 })();

@@ -174,8 +174,36 @@ body.embedded-mode .minimap-shell {
   transition: filter 0.12s ease, opacity 0.12s ease;
 }
 
-.tool-btn.icons-dark .tool-icon {
+html[data-icon-rest="dark"] .tool-btn .tool-icon {
   filter: brightness(0.18);
+}
+
+html[data-icon-hover="dark"] .tool-btn:hover .tool-icon {
+  filter: brightness(0.18);
+}
+
+html[data-icon-hover="light"] .tool-btn:hover .tool-icon {
+  filter: none;
+}
+
+html[data-icon-active="dark"] .tool-btn.is-active .tool-icon,
+html[data-icon-active="dark"] .tool-btn.btn-primary .tool-icon {
+  filter: brightness(0.18);
+}
+
+html[data-icon-active="light"] .tool-btn.is-active .tool-icon,
+html[data-icon-active="light"] .tool-btn.btn-primary .tool-icon {
+  filter: none;
+}
+
+html[data-icon-active-hover="dark"] .tool-btn.is-active:hover .tool-icon,
+html[data-icon-active-hover="dark"] .tool-btn.btn-primary:hover .tool-icon {
+  filter: brightness(0.18);
+}
+
+html[data-icon-active-hover="light"] .tool-btn.is-active:hover .tool-icon,
+html[data-icon-active-hover="light"] .tool-btn.btn-primary:hover .tool-icon {
+  filter: none;
 }
 
 .tool-btn.is-active .tool-icon {
