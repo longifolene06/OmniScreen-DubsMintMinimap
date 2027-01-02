@@ -1,7 +1,6 @@
 // AI 辅助生成
 using System;
 using System.Collections.Generic;
-using System.Linq;
 using RimWorld;
 using RimWorld.Planet;
 using UnityEngine;
@@ -135,7 +134,15 @@ namespace OmniScreenDubsMintMinimap
         private const double WebAlertDurationSeconds = 4.5;
         private const double WebAlertCooldownSeconds = 12.0;
         private const double BusPulseIntervalSeconds = 1.0;
+        private const double SignalCacheDurationSeconds = 1.0;
         private const int MaxLocatorItems = 2000;
+
+        // 每帧平滑相机平移参数（替代离散瞬移，兼顾拖拽跟手与点击丝滑滑行）
+        private const float CamGlideRateDrag = 20f;
+        private const float CamGlideRateClick = 14f;
+        private const float CamGlideMaxSeconds = 2.5f;
+        private const float CamGlideStopEps = 0.05f;
+        private const float CamExternalOverrideSq = 16f;
 
         private sealed class WebAttackAlertEntry
         {
@@ -151,10 +158,29 @@ namespace OmniScreenDubsMintMinimap
 
         private static long _lastWebUiTicksUtc;
         private static int _webUiEverConnected;
-        private static List<ThingDef> _projectileDefs;
         private static DateTime _lastBusPulseUtc = DateTime.MinValue;
         private static long _lastPublishedTerrainVersion = -1;
         private static int _lastPublishedMapId = -1;
+
+        // 1 秒信号缓存（避免高频轮询反复扫全图通讯台与核能雷达）
+        private static int _signalCacheMapId = -1;
+        private static DateTime _signalCacheUtc = DateTime.MinValue;
+        private static SignalStateDto _cachedSignalDto;
+
+        // 主线程平滑相机追踪状态
+        private static bool _camGlideActive;
+        private static int _camGlideMapId = -1;
+        private static float _camCurX;
+        private static float _camCurZ;
+        private static float _camTargetX;
+        private static float _camTargetZ;
+        private static float? _camTargetRootSize;
+        private static bool _camGlideDragging;
+        private static float _camGlideLastInputRealtime;
+        private static int _camGlideStepsApplied;
+        private static int _camGlideLastFrame = -1;
+        private static float _camLastAppliedX;
+        private static float _camLastAppliedZ;
 
         public static bool IsWebUiLeaseActive
         {
@@ -209,10 +235,12 @@ namespace OmniScreenDubsMintMinimap
         }
 
         /// <summary>
-        /// 每帧由 MinimapRunner.Update() 调用：检查网页连接提示弹窗，并在有 OmniScreen 总线订阅者时按 1s 节拍发布轻量脉冲事件。
+        /// 每帧由 MinimapRunner.Update() 调用：推进平滑相机平移、检查网页连接提示弹窗，并在有 OmniScreen 总线订阅者时按 1s 节拍发布轻量脉冲事件。
         /// </summary>
         public static void PumpOnMainThread()
         {
+            StepSmoothCameraGlideOnMainThread();
+
             if (HasWebUiConnected && IsWebUiLeaseActive)
             {
                 Window_HideMinimapTip.TryShowOnWebConnect();
@@ -297,24 +325,8 @@ namespace OmniScreenDubsMintMinimap
             OmniScreenSoftBridge.EnsureMapIntegrations(map);
             long terrainVersion = MinimapTerrainService.EnsureMapReadyOnMainThread(map);
 
-            // 1. Signal prerequisites
-            bool hasComms = false;
-            try
-            {
-                hasComms = CommsConsoleUtility.PlayerHasPoweredCommsConsole();
-            }
-            catch
-            {
-            }
-
-            OmniScreenSoftBridge.GetRimatomicsStatus(map, out bool rimatomicsInstalled, out bool rimatomicsActive);
-            var signalDto = new SignalStateDto
-            {
-                gamePrereqMode = OmniScreenSoftBridge.GetDubsGamePrereqMode(),
-                hasCommsConsole = hasComms,
-                rimatomicsInstalled = rimatomicsInstalled,
-                rimatomicsRadarActive = rimatomicsActive
-            };
+            // 1. Signal prerequisites (cached 1s per map to keep 20Hz polling lightweight)
+            SignalStateDto signalDto = GetSignalDtoCached(map);
 
             // 2. Camera position & viewport rectangle (matching MainTabWindow_MiniMap.CurrentViewRect)
             CameraStateDto cameraDto = BuildCameraDto(map);
@@ -367,32 +379,229 @@ namespace OmniScreenDubsMintMinimap
             };
         }
 
-        public static CameraJumpResultDto JumpCameraOnMainThread(float x, float z, float? rootSize)
+        public static CameraJumpResultDto JumpCameraOnMainThread(float x, float z, float? rootSize, bool dragging = false)
         {
             TouchWebUiLease();
 
             if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null || Find.CameraDriver == null)
             {
+                CancelCameraGlide();
                 return new CameraJumpResultDto { ok = false };
             }
 
             Map map = Find.CurrentMap;
-            float clampedX = Mathf.Clamp(x, 0f, map.Size.x);
-            float clampedZ = Mathf.Clamp(z, 0f, map.Size.z);
+            float minEdgeX = map.Size.x > 4 ? 2f : 0f;
+            float maxEdgeX = map.Size.x > 4 ? map.Size.x - 2f : map.Size.x;
+            float minEdgeZ = map.Size.z > 4 ? 2f : 0f;
+            float maxEdgeZ = map.Size.z > 4 ? map.Size.z - 2f : map.Size.z;
+            float clampedX = Mathf.Clamp(x, minEdgeX, maxEdgeX);
+            float clampedZ = Mathf.Clamp(z, minEdgeZ, maxEdgeZ);
 
-            Find.CameraDriver.JumpToCurrentMapLoc(new Vector3(clampedX, 0f, clampedZ));
-            if (rootSize.HasValue && rootSize.Value > 0f)
+            CameraDriver driver = Find.CameraDriver;
+            Vector3 realPos = ReadCameraPosition(driver);
+            if (!_camGlideActive || _camGlideMapId != map.uniqueID)
             {
-                Find.CameraDriver.SetRootSize(Mathf.Clamp(rootSize.Value, 11f, 70f));
+                _camCurX = realPos.x;
+                _camCurZ = realPos.z;
+                _camGlideStepsApplied = 0;
             }
+
+            _camGlideActive = true;
+            _camGlideMapId = map.uniqueID;
+            _camTargetX = clampedX;
+            _camTargetZ = clampedZ;
+            _camTargetRootSize = (rootSize.HasValue && rootSize.Value > 0f)
+                ? Mathf.Clamp(rootSize.Value, 11f, 70f)
+                : (float?)null;
+            _camGlideDragging = dragging;
+            _camGlideLastInputRealtime = Time.realtimeSinceStartup;
+
+            // 本帧立即推进一小步，让相机当帧即起滑，同时通过 _camGlideLastFrame 避免同帧重复步进
+            StepSmoothCameraGlideOnMainThread();
 
             return new CameraJumpResultDto
             {
                 ok = true,
                 x = clampedX,
                 z = clampedZ,
-                rootSize = Find.CameraDriver.RootSize
+                rootSize = _camTargetRootSize ?? driver.RootSize
             };
+        }
+
+        private static void CancelCameraGlide()
+        {
+            _camGlideActive = false;
+            _camTargetRootSize = null;
+            _camGlideDragging = false;
+            _camGlideStepsApplied = 0;
+        }
+
+        private static void StepSmoothCameraGlideOnMainThread()
+        {
+            if (!_camGlideActive)
+                return;
+
+            int frame = Time.frameCount;
+            if (_camGlideLastFrame == frame)
+                return;
+            _camGlideLastFrame = frame;
+
+            if (Current.ProgramState != ProgramState.Playing || Find.CurrentMap == null || Find.CameraDriver == null)
+            {
+                CancelCameraGlide();
+                return;
+            }
+
+            Map map = Find.CurrentMap;
+            if (map.uniqueID != _camGlideMapId)
+            {
+                CancelCameraGlide();
+                return;
+            }
+
+            try
+            {
+                if (WorldRendererUtility.WorldSelected)
+                {
+                    CancelCameraGlide();
+                    return;
+                }
+            }
+            catch
+            {
+                CancelCameraGlide();
+                return;
+            }
+
+            float now = Time.realtimeSinceStartup;
+            if (now - _camGlideLastInputRealtime > CamGlideMaxSeconds)
+            {
+                CancelCameraGlide();
+                return;
+            }
+
+            // 玩家在游戏内手动按方向键/WASD/中键拖拽时，立即让出相机控制权
+            try
+            {
+                if (Input.GetMouseButton(2) ||
+                    KeyBindingDefOf.MapDolly_Left.IsDown ||
+                    KeyBindingDefOf.MapDolly_Right.IsDown ||
+                    KeyBindingDefOf.MapDolly_Up.IsDown ||
+                    KeyBindingDefOf.MapDolly_Down.IsDown)
+                {
+                    CancelCameraGlide();
+                    return;
+                }
+            }
+            catch
+            {
+            }
+
+            CameraDriver driver = Find.CameraDriver;
+            Vector3 realPos = ReadCameraPosition(driver);
+            if (_camGlideStepsApplied >= 2)
+            {
+                float extDx = realPos.x - _camLastAppliedX;
+                float extDz = realPos.z - _camLastAppliedZ;
+                if (extDx * extDx + extDz * extDz > CamExternalOverrideSq)
+                {
+                    // 游戏内发生其他跳转（例如点击信封或殖民者头像），立即让出控制权
+                    CancelCameraGlide();
+                    return;
+                }
+            }
+
+            float dt = Mathf.Clamp(Time.unscaledDeltaTime, 0.001f, 0.08f);
+            float rate = _camGlideDragging ? CamGlideRateDrag : CamGlideRateClick;
+            float alpha = 1f - Mathf.Exp(-rate * dt);
+
+            float dx = _camTargetX - _camCurX;
+            float dz = _camTargetZ - _camCurZ;
+            bool posDone = (dx * dx + dz * dz) <= (CamGlideStopEps * CamGlideStopEps);
+
+            if (posDone)
+            {
+                _camCurX = _camTargetX;
+                _camCurZ = _camTargetZ;
+            }
+            else
+            {
+                _camCurX += dx * alpha;
+                _camCurZ += dz * alpha;
+            }
+
+            driver.JumpToCurrentMapLoc(new Vector3(_camCurX, 0f, _camCurZ));
+            _camLastAppliedX = _camCurX;
+            _camLastAppliedZ = _camCurZ;
+            _camGlideStepsApplied++;
+
+            bool sizeDone = true;
+            if (_camTargetRootSize.HasValue)
+            {
+                float curSize = driver.RootSize;
+                float ds = _camTargetRootSize.Value - curSize;
+                if (Mathf.Abs(ds) <= 0.1f)
+                {
+                    driver.SetRootSize(_camTargetRootSize.Value);
+                    _camTargetRootSize = null;
+                }
+                else
+                {
+                    driver.SetRootSize(curSize + ds * alpha);
+                    sizeDone = false;
+                }
+            }
+
+            if (posDone && sizeDone)
+            {
+                CancelCameraGlide();
+            }
+        }
+
+        private static Vector3 ReadCameraPosition(CameraDriver driver)
+        {
+            try
+            {
+                return driver.MyCamera != null
+                    ? driver.MyCamera.transform.position
+                    : driver.MapPosition.ToVector3Shifted();
+            }
+            catch
+            {
+                return driver.MapPosition.ToVector3Shifted();
+            }
+        }
+
+        private static SignalStateDto GetSignalDtoCached(Map map)
+        {
+            DateTime now = DateTime.UtcNow;
+            if (_cachedSignalDto != null &&
+                _signalCacheMapId == map.uniqueID &&
+                (now - _signalCacheUtc).TotalSeconds < SignalCacheDurationSeconds)
+            {
+                return _cachedSignalDto;
+            }
+
+            bool hasComms = false;
+            try
+            {
+                hasComms = CommsConsoleUtility.PlayerHasPoweredCommsConsole();
+            }
+            catch
+            {
+            }
+
+            OmniScreenSoftBridge.GetRimatomicsStatus(map, out bool rimatomicsInstalled, out bool rimatomicsActive);
+            _cachedSignalDto = new SignalStateDto
+            {
+                gamePrereqMode = OmniScreenSoftBridge.GetDubsGamePrereqMode(),
+                hasCommsConsole = hasComms,
+                rimatomicsInstalled = rimatomicsInstalled,
+                rimatomicsRadarActive = rimatomicsActive
+            };
+            _signalCacheMapId = map.uniqueID;
+            _signalCacheUtc = now;
+            return _cachedSignalDto;
         }
 
         private static CameraStateDto BuildCameraDto(Map map)
@@ -580,28 +789,18 @@ namespace OmniScreenDubsMintMinimap
             var result = new List<ProjectileMarkerDto>();
             try
             {
-                if (_projectileDefs == null || _projectileDefs.Count == 0)
+                // Direct O(active projectiles) lookup via ThingRequestGroup.Projectile
+                List<Thing> projectiles = map.listerThings.ThingsInGroup(ThingRequestGroup.Projectile);
+                if (projectiles != null && projectiles.Count > 0)
                 {
-                    _projectileDefs = DefDatabase<ThingDef>.AllDefsListForReading
-                        .Where(d => d != null && d.projectile != null)
-                        .ToList();
-                }
-
-                bool hasRealFoW = OmniScreenSoftBridge.HasRealFoWActive(map);
-                for (int d = 0; d < _projectileDefs.Count; d++)
-                {
-                    ThingDef def = _projectileDefs[d];
-                    List<Thing> list = map.listerThings.ThingsOfDef(def);
-                    if (list == null || list.Count == 0)
-                        continue;
-
-                    string kind = def.projectile.flyOverhead ? "overhead" : "small";
-                    for (int i = 0; i < list.Count; i++)
+                    bool hasRealFoW = OmniScreenSoftBridge.HasRealFoWActive(map);
+                    for (int i = 0; i < projectiles.Count; i++)
                     {
-                        Thing t = list[i];
-                        if (t == null || !t.Spawned)
+                        Thing t = projectiles[i];
+                        if (t == null || !t.Spawned || t.def?.projectile == null)
                             continue;
 
+                        string kind = t.def.projectile.flyOverhead ? "overhead" : "small";
                         bool fogged = hasRealFoW && OmniScreenSoftBridge.IsThingFogged(t, map);
                         Vector3 pos = t.DrawPos;
                         result.Add(new ProjectileMarkerDto

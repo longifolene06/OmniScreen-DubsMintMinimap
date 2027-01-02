@@ -221,6 +221,7 @@ namespace OmniScreenDubsMintMinimap
                 bool hasX = false;
                 bool hasZ = false;
                 float? rootSize = null;
+                bool dragging = false;
 
                 string bodyText = Encoding.UTF8.GetString(bodyBytes);
                 using (JsonDocument doc = JsonDocument.Parse(bodyText))
@@ -245,6 +246,10 @@ namespace OmniScreenDubsMintMinimap
                     {
                         rootSize = rsVal;
                     }
+                    if (doc.RootElement.TryGetProperty("drag", out JsonElement dragElem) && dragElem.ValueKind == JsonValueKind.True)
+                    {
+                        dragging = true;
+                    }
                 }
 
                 if (!hasX || !hasZ || float.IsNaN(x) || float.IsNaN(z) || float.IsInfinity(x) || float.IsInfinity(z))
@@ -254,7 +259,7 @@ namespace OmniScreenDubsMintMinimap
                 }
 
                 CameraJumpResultDto res = await MinimapMainThreadDispatcher.EnqueueAsync(
-                    () => MinimapStateService.JumpCameraOnMainThread(x, z, rootSize),
+                    () => MinimapStateService.JumpCameraOnMainThread(x, z, rootSize, dragging),
                     3000).ConfigureAwait(false);
 
                 await SendJsonAsync(context.Response, res).ConfigureAwait(false);

@@ -60,9 +60,10 @@
     sigComms: 'Comms Console',
     sigRimatomics: 'Rimatomics TACS',
     refreshRate: 'Refresh Rate',
-    rateFast: 'Fast (150ms)',
-    rateNormal: 'Normal (300ms)',
-    rateEco: 'Eco (600ms)',
+    rateUltra: 'Ultra (50ms / 20Hz)',
+    rateFast: 'Fast (100ms / 10Hz)',
+    rateNormal: 'Normal (200ms / 5Hz)',
+    rateEco: 'Eco (500ms / 2Hz)',
     coords: 'Coordinates',
     attackAlerts: 'Attack Alerts (WebUI)',
     secTerrain: 'Terrain Rendering',
@@ -139,10 +140,28 @@
     }
   }
 
+  var POLL_PRESETS = [50, 100, 200, 500];
+
+  function normalizePollMs(val) {
+    var num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 100;
+    // Migrate legacy presets (150 -> 100, 300 -> 200, 600 -> 500) to nearest current option
+    var best = POLL_PRESETS[0];
+    var bestDiff = Math.abs(num - best);
+    for (var i = 1; i < POLL_PRESETS.length; i++) {
+      var d = Math.abs(num - POLL_PRESETS[i]);
+      if (d < bestDiff) {
+        best = POLL_PRESETS[i];
+        bestDiff = d;
+      }
+    }
+    return best;
+  }
+
   function createDefaultSettings() {
     return {
       signalMode: 'follow',
-      pollMs: 300,
+      pollMs: 100,
       coords: false,
       attackAlerts: false,
       showFog: true,
@@ -190,7 +209,7 @@
       Object.keys(def).forEach(function (k) {
         if (k === 'markers') return;
         if (parsed[k] !== undefined && typeof parsed[k] === typeof def[k]) {
-          def[k] = parsed[k];
+          def[k] = k === 'pollMs' ? normalizePollMs(parsed[k]) : parsed[k];
         }
       });
       if (parsed.markers && typeof parsed.markers === 'object') {
@@ -263,8 +282,10 @@
   // Runtime state
   var state = null;
   var isVisible = true;
+  var pollingActive = false;
   var pollTimer = null;
   var rafId = 0;
+  var lastRenderMs = 0;
   var fetchInFlight = false;
   var terrainFetchSeq = 0;
 
@@ -272,10 +293,16 @@
   var anchor = { active: false, mapId: -1, x: 0, z: 0, rootSize: 24 };
   var locatorActive = false;
   var dragging = false;
-  var lastJumpSentMs = 0;
-  var pendingJumpTimer = null;
-  var pendingJumpCoords = null;
-  var optimisticCam = null;
+  var dragTarget = null;
+  var optimisticHold = null;
+  var camSendInFlight = false;
+  var camQueuedTarget = null;
+  var lastCamSendMs = 0;
+  var camFlushTimer = null;
+
+  // 60fps interpolated camera & pawn motion caches
+  var camDisplay = { initialized: false, mapId: -1, x: 0, z: 0, halfW: 16, halfH: 10 };
+  var pawnMotion = new Map();
 
   // Computed draw rect of the map inside canvas CSS pixels
   var mapDrawRect = { x: 0, y: 0, w: 1, h: 1 };
@@ -477,10 +504,87 @@
     return { off: false, reason: '' };
   }
 
-  // State Fetching
+  function scheduleNextPoll(delayMs) {
+    if (!pollingActive || !isVisible) return;
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = null;
+    }
+    var wait = Math.max(10, Math.round(delayMs));
+    pollTimer = setTimeout(function () {
+      pollTimer = null;
+      fetchState();
+    }, wait);
+  }
+
+  function syncMotionTargetsFromState(prevMapId) {
+    if (!state || !state.inGame || state.worldSelected || !state.mapSize || state.mapSize.x <= 0) {
+      pawnMotion.clear();
+      camDisplay.initialized = false;
+      camDisplay.mapId = -1;
+      dragTarget = null;
+      optimisticHold = null;
+      return;
+    }
+
+    if (prevMapId !== state.mapId) {
+      pawnMotion.clear();
+      camDisplay.initialized = false;
+      camDisplay.mapId = state.mapId;
+      dragTarget = null;
+      optimisticHold = null;
+    }
+
+    // Update pawn interpolation targets (snap on spawn or >=12-cell teleport)
+    var pawns = Array.isArray(state.pawns) ? state.pawns : [];
+    var seenIds = new Set();
+    for (var i = 0; i < pawns.length; i++) {
+      var p = pawns[i];
+      seenIds.add(p.id);
+      var m = pawnMotion.get(p.id);
+      if (!m) {
+        pawnMotion.set(p.id, { x: p.x, z: p.z, tx: p.x, tz: p.z });
+      } else {
+        var dx = p.x - m.x;
+        var dz = p.z - m.z;
+        if (dx * dx + dz * dz >= 144) {
+          m.x = p.x;
+          m.z = p.z;
+        }
+        m.tx = p.x;
+        m.tz = p.z;
+      }
+    }
+    pawnMotion.forEach(function (_, id) {
+      if (!seenIds.has(id)) {
+        pawnMotion.delete(id);
+      }
+    });
+
+    // Release optimisticHold cleanly once the in-game camera converges or times out
+    if (!dragging && optimisticHold) {
+      if (optimisticHold.mapId !== state.mapId) {
+        optimisticHold = null;
+      } else if (state.camera) {
+        var cdx = state.camera.x - optimisticHold.x;
+        var cdz = state.camera.z - optimisticHold.z;
+        var age = performance.now() - optimisticHold.ts;
+        if (cdx * cdx + cdz * cdz <= 0.64 || age > 900) {
+          optimisticHold = null;
+        }
+      }
+    }
+  }
+
+  // State Fetching (self-paced loop, zero skipped beats)
   function fetchState() {
     if (!isVisible || fetchInFlight) return;
+    if (pollTimer) {
+      clearTimeout(pollTimer);
+      pollTimer = null;
+    }
     fetchInFlight = true;
+    var reqStartMs = performance.now();
     var url = URL_STATE + (locatorActive ? '?locators=1' : '');
 
     window
@@ -496,6 +600,7 @@
         if (!data || typeof data !== 'object' || data.inGame === undefined) {
           console.warn('[MintMinimap] Unexpected /state payload keys:', data ? Object.keys(data) : data);
           showError(t('errSchemaMismatch'));
+          scheduleNextPoll(Math.max(400, settings.pollMs || 100));
           return;
         }
         clearError();
@@ -505,9 +610,7 @@
           anchor.active = false;
           syncToolbarState();
         }
-        if (optimisticCam && Date.now() - optimisticCam.ts > 450) {
-          optimisticCam = null;
-        }
+        syncMotionTargetsFromState(prevMapId);
         if (terrainReloadQueued) {
           terrainReloadQueued = false;
           requestTerrainIfNeeded(true);
@@ -515,11 +618,14 @@
           requestTerrainIfNeeded(false);
         }
         updateHudAndOverlays();
+        var elapsed = performance.now() - reqStartMs;
+        scheduleNextPoll((settings.pollMs || 100) - elapsed);
       })
       .catch(function (err) {
         fetchInFlight = false;
         console.warn('[MintMinimap] GET /state failed:', err);
         showError(t('errApi', err && err.message ? err.message : String(err)));
+        scheduleNextPoll(Math.max(500, settings.pollMs || 100));
       });
   }
 
@@ -610,16 +716,52 @@
     }
   }
 
-  // Camera Jump Write Endpoint
-  function sendCameraJump(x, z, rootSize) {
-    if (!state || !state.inGame || !state.mapSize || state.mapSize.x <= 0) return;
-    var cx = Math.max(0, Math.min(state.mapSize.x, x));
-    var cz = Math.max(0, Math.min(state.mapSize.z, z));
-    optimisticCam = { x: cx, z: cz, ts: Date.now() };
+  // Camera Glide Write Endpoint (0ms local tracking + coalesced latest-target sender)
+  function clampToCameraBounds(x, z) {
+    var mx = state.mapSize.x;
+    var mz = state.mapSize.z;
+    var minX = mx > 4 ? 2 : 0;
+    var maxX = mx > 4 ? mx - 2 : mx;
+    var minZ = mz > 4 ? 2 : 0;
+    var maxZ = mz > 4 ? mz - 2 : mz;
+    return {
+      x: Math.max(minX, Math.min(maxX, x)),
+      z: Math.max(minZ, Math.min(maxZ, z))
+    };
+  }
 
-    var body = { x: Number(cx.toFixed(2)), z: Number(cz.toFixed(2)) };
-    if (typeof rootSize === 'number' && rootSize > 0) {
-      body.rootSize = Number(rootSize.toFixed(2));
+  function flushCameraSendIfReady() {
+    if (!camQueuedTarget || camSendInFlight) return;
+    var now = performance.now();
+    var minInterval = camQueuedTarget.drag ? 40 : 0;
+    var elapsed = now - lastCamSendMs;
+    if (elapsed < minInterval) {
+      if (!camFlushTimer) {
+        camFlushTimer = setTimeout(function () {
+          camFlushTimer = null;
+          flushCameraSendIfReady();
+        }, Math.max(4, Math.ceil(minInterval - elapsed)));
+      }
+      return;
+    }
+
+    if (camFlushTimer) {
+      clearTimeout(camFlushTimer);
+      camFlushTimer = null;
+    }
+
+    var next = camQueuedTarget;
+    camQueuedTarget = null;
+    camSendInFlight = true;
+    lastCamSendMs = now;
+
+    var body = {
+      x: Number(next.x.toFixed(2)),
+      z: Number(next.z.toFixed(2)),
+      drag: Boolean(next.drag)
+    };
+    if (typeof next.rootSize === 'number' && next.rootSize > 0) {
+      body.rootSize = Number(next.rootSize.toFixed(2));
     }
 
     window
@@ -634,36 +776,39 @@
         }
         return res.json();
       })
+      .then(function () {
+        camSendInFlight = false;
+        flushCameraSendIfReady();
+      })
       .catch(function (err) {
+        camSendInFlight = false;
         console.warn('[MintMinimap] POST /camera/set failed:', err);
         showError(t('errCameraJump', err && err.message ? err.message : String(err)));
+        flushCameraSendIfReady();
       });
   }
 
-  function scheduleThrottledJump(x, z, rootSize) {
-    var now = Date.now();
-    if (now - lastJumpSentMs >= 65) {
-      lastJumpSentMs = now;
-      pendingJumpCoords = null;
-      if (pendingJumpTimer) {
-        clearTimeout(pendingJumpTimer);
-        pendingJumpTimer = null;
-      }
-      sendCameraJump(x, z, rootSize);
-    } else {
-      pendingJumpCoords = { x: x, z: z, rootSize: rootSize };
-      if (!pendingJumpTimer) {
-        pendingJumpTimer = setTimeout(function () {
-          pendingJumpTimer = null;
-          if (pendingJumpCoords) {
-            var p = pendingJumpCoords;
-            pendingJumpCoords = null;
-            lastJumpSentMs = Date.now();
-            sendCameraJump(p.x, p.z, p.rootSize);
-          }
-        }, 65);
-      }
+  function queueCameraMove(x, z, rootSize, isDrag) {
+    if (!state || !state.inGame || !state.mapSize || state.mapSize.x <= 0) return;
+    var clamped = clampToCameraBounds(x, z);
+    var now = performance.now();
+
+    if (isDrag) {
+      dragTarget = { x: clamped.x, z: clamped.z, mapId: state.mapId };
     }
+    optimisticHold = { x: clamped.x, z: clamped.z, mapId: state.mapId, ts: now };
+
+    if (settings.coords) {
+      elHudCoords.textContent = String(Math.floor(clamped.x)) + ' × ' + String(Math.floor(clamped.z));
+    }
+
+    camQueuedTarget = {
+      x: clamped.x,
+      z: clamped.z,
+      rootSize: rootSize,
+      drag: Boolean(isDrag)
+    };
+    flushCameraSendIfReady();
   }
 
   // Canvas Layout & Sizing
@@ -886,11 +1031,63 @@
       return;
     }
 
+    var dt = lastRenderMs > 0
+      ? Math.min(0.05, Math.max(0.001, (nowMs - lastRenderMs) * 0.001))
+      : 0.016;
+    lastRenderMs = nowMs;
+
     var mapX = state.mapSize.x;
     var mapZ = state.mapSize.z;
     var cam = state.camera || { x: mapX / 2, z: mapZ / 2, rootSize: 24, viewRect: null };
-    var effCamX = optimisticCam ? optimisticCam.x : cam.x;
-    var effCamZ = optimisticCam ? optimisticCam.z : cam.z;
+    var vr = cam.viewRect;
+    var targetHalfW = vr ? Math.max(1, (vr.maxX - vr.minX) * 0.5) : 16;
+    var targetHalfH = vr ? Math.max(1, (vr.maxZ - vr.minZ) * 0.5) : 10;
+
+    if (!camDisplay.initialized || camDisplay.mapId !== state.mapId) {
+      camDisplay.initialized = true;
+      camDisplay.mapId = state.mapId;
+      camDisplay.x = cam.x;
+      camDisplay.z = cam.z;
+      camDisplay.halfW = targetHalfW;
+      camDisplay.halfH = targetHalfH;
+    } else {
+      if (dragging && dragTarget && dragTarget.mapId === state.mapId) {
+        if (zoom <= 1.001) {
+          // 1:1 zero-latency cursor lock while dragging full map
+          camDisplay.x = dragTarget.x;
+          camDisplay.z = dragTarget.z;
+        } else {
+          // Smooth follow when zoomed in to prevent viewport feedback oscillation
+          var dragZoomAlpha = 1 - Math.exp(-14 * dt);
+          camDisplay.x += (dragTarget.x - camDisplay.x) * dragZoomAlpha;
+          camDisplay.z += (dragTarget.z - camDisplay.z) * dragZoomAlpha;
+        }
+      } else if (optimisticHold && optimisticHold.mapId === state.mapId) {
+        var holdAlpha = 1 - Math.exp(-22 * dt);
+        camDisplay.x += (optimisticHold.x - camDisplay.x) * holdAlpha;
+        camDisplay.z += (optimisticHold.z - camDisplay.z) * holdAlpha;
+      } else {
+        var cdx = cam.x - camDisplay.x;
+        var cdz = cam.z - camDisplay.z;
+        if (cdx * cdx + cdz * cdz >= 4225) {
+          // Instant snap for cross-map jumps (>= 65 cells)
+          camDisplay.x = cam.x;
+          camDisplay.z = cam.z;
+        } else {
+          var pollHz = 1000 / Math.max(50, settings.pollMs || 100);
+          var camAlpha = 1 - Math.exp(-Math.max(10, pollHz * 1.5) * dt);
+          camDisplay.x += cdx * camAlpha;
+          camDisplay.z += cdz * camAlpha;
+        }
+      }
+
+      var sizeAlpha = 1 - Math.exp(-18 * dt);
+      camDisplay.halfW += (targetHalfW - camDisplay.halfW) * sizeAlpha;
+      camDisplay.halfH += (targetHalfH - camDisplay.halfH) * sizeAlpha;
+    }
+
+    var effCamX = camDisplay.x;
+    var effCamZ = camDisplay.z;
 
     computeMapDrawRect(mapX, mapZ, effCamX, effCamZ);
 
@@ -915,16 +1112,28 @@
 
     var nowSec = nowMs * 0.001;
     var mCfg = settings.markers;
+    var pawnRate = Math.max(8, (1000 / Math.max(50, settings.pollMs || 100)) * 1.45);
+    var pawnAlpha = 1 - Math.exp(-pawnRate * dt);
 
-    // 2. Pawns (matching MainTabWindow_MiniMap.DrawAllPawns exact order & rules)
+    // 2. Pawns (matching MainTabWindow_MiniMap.DrawAllPawns exact order & rules, 60fps interpolated)
     var pawns = Array.isArray(state.pawns) ? state.pawns : [];
     var selectedPawns = [];
     for (var i = 0; i < pawns.length; i++) {
       var p = pawns[i];
-      if (settings.showFog && p.fogged) continue;
-      if (p.selected) selectedPawns.push(p);
+      var pm = pawnMotion.get(p.id);
+      var pxWorld = p.x;
+      var pzWorld = p.z;
+      if (pm) {
+        pm.x += (pm.tx - pm.x) * pawnAlpha;
+        pm.z += (pm.tz - pm.z) * pawnAlpha;
+        pxWorld = pm.x;
+        pzWorld = pm.z;
+      }
 
-      var pos = worldToCanvas(p.x, p.z, mapX, mapZ);
+      if (settings.showFog && p.fogged) continue;
+      if (p.selected) selectedPawns.push({ p: p, x: pxWorld, z: pzWorld });
+
+      var pos = worldToCanvas(pxWorld, pzWorld, mapX, mapZ);
 
       if (p.cat === 'colonist') {
         if (!settings.showColonists) continue;
@@ -966,8 +1175,9 @@
     // Selected pawns white highlight on top (matching DrawAllPawns lines 1327-1333)
     if (settings.showColonists && selectedPawns.length > 0) {
       for (var s = 0; s < selectedPawns.length; s++) {
-        var sp = selectedPawns[s];
-        var spos = worldToCanvas(sp.x, sp.z, mapX, mapZ);
+        var spEntry = selectedPawns[s];
+        var sp = spEntry.p;
+        var spos = worldToCanvas(spEntry.x, spEntry.z, mapX, mapZ);
         drawMarkerOnCtx(ctx, spos.x, spos.y, '#ffffff', mCfg.colonist.marker, settings.icoScaleColonist * 1.4, sp.rot, sp.silKey, sp.silScale);
       }
     }
@@ -1025,11 +1235,10 @@
       }
     }
 
-    // 6. Camera Viewport Rect (matching MainTabWindow_MiniMap.DrawCam)
+    // 6. Camera Viewport Rect (matching MainTabWindow_MiniMap.DrawCam, 60fps interpolated)
     if (cam && cam.viewRect) {
-      var vr = cam.viewRect;
-      var halfW = Math.max(2, ((vr.maxX - vr.minX) / mapX) * mapDrawRect.w * 0.5);
-      var halfH = Math.max(2, ((vr.maxZ - vr.minZ) / mapZ) * mapDrawRect.h * 0.5);
+      var halfW = Math.max(2, (camDisplay.halfW / mapX) * mapDrawRect.w);
+      var halfH = Math.max(2, (camDisplay.halfH / mapZ) * mapDrawRect.h);
       var cpos = worldToCanvas(effCamX, effCamZ, mapX, mapZ);
       var rx = Math.round(cpos.x - halfW) + 0.5;
       var ry = Math.round(cpos.y - halfH) + 0.5;
@@ -1099,12 +1308,12 @@
   }
 
   // Pointer & Wheel Interactions on Canvas
-  function handlePointerJump(ev) {
+  function handlePointerMove(ev, isDrag) {
     if (!state || !state.inGame || state.worldSelected || !state.mapSize || state.mapSize.x <= 0) return;
     if (evaluateSignalOff().off) return;
 
     if (anchor.active && anchor.mapId === state.mapId) {
-      sendCameraJump(anchor.x, anchor.z, anchor.rootSize);
+      queueCameraMove(anchor.x, anchor.z, anchor.rootSize, false);
       return;
     }
 
@@ -1112,27 +1321,35 @@
     var px = ev.clientX - rect.left;
     var py = ev.clientY - rect.top;
     var wpos = canvasToWorld(px, py, state.mapSize.x, state.mapSize.z);
-    scheduleThrottledJump(wpos.x, wpos.z, null);
+    queueCameraMove(wpos.x, wpos.z, null, isDrag);
   }
 
   elCanvas.addEventListener('pointerdown', function (ev) {
     if (ev.button !== 0) return;
     if (!state || !state.inGame || state.worldSelected) return;
+    if (anchor.active && anchor.mapId === state.mapId) {
+      handlePointerMove(ev, false);
+      return;
+    }
     dragging = true;
     try { elCanvas.setPointerCapture(ev.pointerId); } catch (_) {}
-    handlePointerJump(ev);
+    handlePointerMove(ev, true);
   });
 
   elCanvas.addEventListener('pointermove', function (ev) {
     if (!dragging) return;
     if (anchor.active) return;
-    handlePointerJump(ev);
+    handlePointerMove(ev, true);
   });
 
   function stopDrag(ev) {
     if (!dragging) return;
     dragging = false;
     try { elCanvas.releasePointerCapture(ev.pointerId); } catch (_) {}
+    if (dragTarget && state && state.inGame && dragTarget.mapId === state.mapId) {
+      queueCameraMove(dragTarget.x, dragTarget.z, null, false);
+    }
+    dragTarget = null;
   }
   elCanvas.addEventListener('pointerup', stopDrag);
   elCanvas.addEventListener('pointercancel', stopDrag);
@@ -1359,7 +1576,7 @@
     });
 
     elPollSelect.addEventListener('change', function () {
-      settings.pollMs = Math.max(100, Number(elPollSelect.value) || 300);
+      settings.pollMs = normalizePollMs(elPollSelect.value);
       saveSettings();
       restartPolling();
     });
@@ -1503,21 +1720,27 @@
 
   // Polling & Lifecycle Management
   function stopPolling() {
+    pollingActive = false;
     if (pollTimer) {
-      clearInterval(pollTimer);
+      clearTimeout(pollTimer);
       pollTimer = null;
+    }
+    if (camFlushTimer) {
+      clearTimeout(camFlushTimer);
+      camFlushTimer = null;
     }
     if (rafId) {
       window.cancelAnimationFrame(rafId);
       rafId = 0;
     }
+    lastRenderMs = 0;
   }
 
   function startPolling() {
     stopPolling();
     if (!isVisible) return;
+    pollingActive = true;
     fetchState();
-    pollTimer = setInterval(fetchState, settings.pollMs || 300);
     rafId = window.requestAnimationFrame(renderFrame);
   }
 

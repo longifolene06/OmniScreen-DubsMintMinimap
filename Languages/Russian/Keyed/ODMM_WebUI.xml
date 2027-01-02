@@ -42,9 +42,10 @@
   <ODMMUI_sigComms>Консоль связи</ODMMUI_sigComms>
   <ODMMUI_sigRimatomics>Rimatomics TACS</ODMMUI_sigRimatomics>
   <ODMMUI_refreshRate>Частота обновления</ODMMUI_refreshRate>
-  <ODMMUI_rateFast>Быстро (150мс)</ODMMUI_rateFast>
-  <ODMMUI_rateNormal>Обычно (300мс)</ODMMUI_rateNormal>
-  <ODMMUI_rateEco>Экономно (600мс)</ODMMUI_rateEco>
+  <ODMMUI_rateUltra>Ультра (50мс / 20Гц)</ODMMUI_rateUltra>
+  <ODMMUI_rateFast>Быстро (100мс / 10Гц)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>Обычно (200мс / 5Гц)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>Экономно (500мс / 2Гц)</ODMMUI_rateEco>
   <ODMMUI_coords>Координаты камеры</ODMMUI_coords>
   <ODMMUI_attackAlerts>Тревога атаки (WebUI)</ODMMUI_attackAlerts>
   <ODMMUI_secTerrain>Отрисовка карты</ODMMUI_secTerrain>

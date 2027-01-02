@@ -42,9 +42,10 @@
   <ODMMUI_sigComms>Comms Console</ODMMUI_sigComms>
   <ODMMUI_sigRimatomics>Rimatomics TACS</ODMMUI_sigRimatomics>
   <ODMMUI_refreshRate>Refresh Rate</ODMMUI_refreshRate>
-  <ODMMUI_rateFast>Fast (150ms)</ODMMUI_rateFast>
-  <ODMMUI_rateNormal>Normal (300ms)</ODMMUI_rateNormal>
-  <ODMMUI_rateEco>Eco (600ms)</ODMMUI_rateEco>
+  <ODMMUI_rateUltra>Ultra (50ms / 20Hz)</ODMMUI_rateUltra>
+  <ODMMUI_rateFast>Fast (100ms / 10Hz)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>Normal (200ms / 5Hz)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>Eco (500ms / 2Hz)</ODMMUI_rateEco>
   <ODMMUI_coords>Coordinates</ODMMUI_coords>
   <ODMMUI_attackAlerts>Attack Alerts (WebUI)</ODMMUI_attackAlerts>
   <ODMMUI_secTerrain>Terrain Rendering</ODMMUI_secTerrain>

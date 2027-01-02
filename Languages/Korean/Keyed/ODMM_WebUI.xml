@@ -42,9 +42,10 @@
   <ODMMUI_sigComms>통신기 필요</ODMMUI_sigComms>
   <ODMMUI_sigRimatomics>Rimatomics TACS 필요</ODMMUI_sigRimatomics>
   <ODMMUI_refreshRate>갱신 주기</ODMMUI_refreshRate>
-  <ODMMUI_rateFast>빠름 (150ms)</ODMMUI_rateFast>
-  <ODMMUI_rateNormal>보통 (300ms)</ODMMUI_rateNormal>
-  <ODMMUI_rateEco>절전 (600ms)</ODMMUI_rateEco>
+  <ODMMUI_rateUltra>초고속 (50ms / 20Hz)</ODMMUI_rateUltra>
+  <ODMMUI_rateFast>빠름 (100ms / 10Hz)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>보통 (200ms / 5Hz)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>절전 (500ms / 2Hz)</ODMMUI_rateEco>
   <ODMMUI_coords>카메라 좌표 표시</ODMMUI_coords>
   <ODMMUI_attackAlerts>공격 경보 (웹 전용)</ODMMUI_attackAlerts>
   <ODMMUI_secTerrain>지형 렌더링</ODMMUI_secTerrain>

@@ -42,9 +42,10 @@
   <ODMMUI_sigComms>通信機が必要</ODMMUI_sigComms>
   <ODMMUI_sigRimatomics>Rimatomics TACS が必要</ODMMUI_sigRimatomics>
   <ODMMUI_refreshRate>更新間隔</ODMMUI_refreshRate>
-  <ODMMUI_rateFast>高速 (150ms)</ODMMUI_rateFast>
-  <ODMMUI_rateNormal>標準 (300ms)</ODMMUI_rateNormal>
-  <ODMMUI_rateEco>省電力 (600ms)</ODMMUI_rateEco>
+  <ODMMUI_rateUltra>最高速 (50ms / 20Hz)</ODMMUI_rateUltra>
+  <ODMMUI_rateFast>高速 (100ms / 10Hz)</ODMMUI_rateFast>
+  <ODMMUI_rateNormal>標準 (200ms / 5Hz)</ODMMUI_rateNormal>
+  <ODMMUI_rateEco>省電力 (500ms / 2Hz)</ODMMUI_rateEco>
   <ODMMUI_coords>カメラ座標を表示</ODMMUI_coords>
   <ODMMUI_attackAlerts>襲撃アラート（WebUI 独自）</ODMMUI_attackAlerts>
   <ODMMUI_secTerrain>地形描画</ODMMUI_secTerrain>
